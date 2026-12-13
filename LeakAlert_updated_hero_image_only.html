@@ -1,0 +1,2249 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeakAlert — Smart Water Pipeline Leak Detection</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#0B1F3A',
+        'electric-blue': '#0284C7',
+        'cyan-accent': '#06B6D4',
+        'normal-teal': '#16A34A',
+        'normal-teal-container': '#DCFCE7',
+        'on-normal-teal-container': '#166534',
+        'warning-amber': '#F97316',
+        'warning-amber-container': '#FFEDD5',
+        'on-warning-amber-container': '#9A3412',
+        'leak-red': '#DC2626',
+        'leak-red-container': '#FEE2E2',
+        'on-leak-red-container': '#991B1B',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#006A61',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#89F5E7',
+        'light-on-tertiary-container': '#00201D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E4E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B5C7EA',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#1F314D',
+        'dark-primary-container': '#0B1F3A',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005049',
+        'dark-on-tertiary-container': '#89F5E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1524',
+        'dark-on-background': '#E4E2E5',
+        'dark-surface': '#111D30',
+        'dark-surface-dim': '#0B1524',
+        'dark-surface-bright': '#1F314D',
+        'dark-surface-container-lowest': '#08101C',
+        'dark-surface-container-low': '#16243B',
+        'dark-surface-container': '#1B2B45',
+        'dark-surface-container-high': '#243654',
+        'dark-surface-container-highest': '#2F4263',
+        'dark-on-surface': '#E4E2E5',
+        'dark-surface-variant': '#364764',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#E4E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-inverse-primary': '#0B1F3A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+
+
+<style>.view-off{display:none !important}</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body">
+<div id="view-home" class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col view-off">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0B1F3A"></rect>
+          <rect x="7" y="6" width="10" height="3" rx="1" fill="#06B6D4"></rect>
+          <path d="M9 9H15V22H27V28H9V9Z" fill="#FFFFFF"></path>
+          <rect x="27" y="20" width="3" height="10" rx="1" fill="#06B6D4"></rect>
+          <path d="M11.5 11.5H12.5V24.5H25V25.5H11.5V11.5Z" fill="#0284C7"></path>
+          <path d="M17.5 22L19 24.5L17.8 26.2L19.4 28" stroke="#0B1F3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="24.5" r="2.6" fill="#DC2626"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">LeakAlert</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">Home</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How It Works</a>
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Features</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#role" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue transition-colors duration-state-change ease-state-change shadow-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="home" class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Smart Pipeline Telemetry Platform</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            Detect Leaks Before They Become Disasters.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            An intelligent water pipeline monitoring platform that analyses pressure and flow-rate readings to identify potential leakage and support faster inspection.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#role" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">GET STARTED</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">See How It Works</span>
+            </a>
+          </div>
+
+          <!-- Status Legend Strip -->
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-normal-teal shrink-0"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Normal</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-warning-amber shrink-0"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Potential Leak</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-leak-red shrink-0"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Leakage Suspected</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAd5nnNGVcrvEuRZ3jXiHEFUWjAU1nPqEG5BshbAHsru7xvH9x_JQgKXjuNMKUAJPVrCClzbkgYk0hBwQAz93s73ITfbJzHzTExwuzBDoPOwUW0cnBGbyaJyfQWNTdgOIb18QN8s27S5erAYa2c1S0VPcsOklbeJc4Z0KCz11ob23lH63RWyZR54cWDYWAYGAiEP85TyycfKCPdKMRyyFAJkD1X63891hkU9m3qPQdzeZFRS8tGJDbfZvSlXUY" alt="Underground water pipeline network illustration with pressure sensors and a highlighted leakage zone" class="w-full h-auto rounded-md object-cover">
+            <div class="mt-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block">Sample Node</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary font-semibold">PL-104 (Sector 4)</span>
+              </div>
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block">Pressure Delta</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-leak-red font-semibold">-18.4 PSI</span>
+              </div>
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block">Prototype Status</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-leak-red-container font-semibold">Leakage Suspected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Why Leakage Detection Matters -->
+    <section id="about" class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+            About LeakAlert
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Built as a dual-experience water infrastructure monitoring platform, LeakAlert bridges the gap between everyday residents noticing pressure issues and municipal engineering teams diagnosing underground distribution networks.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            By pairing structured CSV sensor analysis with location-aware pipeline mapping, LeakAlert flags abnormal pressure drops and flow spikes early—helping teams prioritise physical inspections before minor cracks escalate into main breaks.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm h-full flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-leak-red-container text-on-leak-red-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">water_damage</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Prevent Unseen Water Loss</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Underground distribution leaks often go undetected for weeks, wasting treated water and eroding surrounding roadbed foundations.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm h-full flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-warning-amber-container text-on-warning-amber-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">speed</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Detect Pressure Anomalies</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Sudden pressure drops paired with elevated flow-rate readings provide an early hydraulic signature of potential pipe failure.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm h-full flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-normal-teal-container text-on-normal-teal-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">fact_check</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Distinguish Suspected vs Confirmed</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              LeakAlert explains why each reading is flagged so engineers can verify sensor accuracy and inspect joints before excavation.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm h-full flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">hub</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Ready for Sensor &amp; ML Integration</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Structured around standard CSV telemetry schemas so Python backends, databases, and anomaly-detection models plug in cleanly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works: 4-Step Process -->
+    <section id="how-it-works" class="bg-light-surface border-y border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mb-gutter-sm">
+            How the System Works
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            A four-stage telemetry workflow turning raw pressure and flow-rate logs into actionable field inspections.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-background border border-light-outline-variant rounded-md p-gutter-lg h-full flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">upload_file</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">1. Collect</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Ingest CSV sensor logs containing timestamp, pipeline ID, pressure (PSI), flow rate (L/min), and optional location coordinates.
+            </p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-background border border-light-outline-variant rounded-md p-gutter-lg h-full flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">analytics</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">2. Analyse</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Validate formatting, handle missing values gracefully, and compare live readings against expected baseline thresholds.
+            </p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-background border border-light-outline-variant rounded-md p-gutter-lg h-full flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded bg-leak-red text-light-on-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">crisis_alert</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">3. Detect</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Classify each segment as Normal, Potential Leak, or Leakage Suspected with clear reasoning and severity scoring.
+            </p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-background border border-light-outline-variant rounded-md p-gutter-lg h-full flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded bg-normal-teal text-light-on-tertiary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">engineering</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">4. Respond</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Connect guests with nearby sample repair services or equip engineers with technical reports and inspection tracking.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Features -->
+    <section id="features" class="max-w-[1280px] mx-auto px-gutter-lg py-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mb-gutter-sm">
+            Two Tailored Workspaces, One Platform
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+            Designed for both everyday residents checking local water anomalies and technical teams managing full pipeline networks.
+          </p>
+        </div>
+        <a href="#role" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change self-start md:self-auto">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Choose Your Role</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-normal-teal-container text-on-normal-teal-container font-label text-label-md">Guest Experience</span>
+              <span class="material-symbols-outlined text-[28px] text-light-secondary">person_search</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Simple Leakage Check &amp; Local Mapping</h3>
+            <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal mt-0.5">check_circle</span>
+                <span>Drag-and-drop CSV upload with automatic format validation and plain-English explanations.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal mt-0.5">check_circle</span>
+                <span>Area search map colour-coded in green, amber, and red to highlight suspected zones.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal mt-0.5">check_circle</span>
+                <span>Sample nearby repair service recommendations when a suspected leak is detected.</span>
+              </li>
+            </ul>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant">
+            <a href="#guest" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+              <span>Preview Guest Dashboard</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Engineer / Repair Team</span>
+              <span class="material-symbols-outlined text-[28px] text-light-primary">engineering</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Advanced Telemetry &amp; Inspection Suite</h3>
+            <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5">check_circle</span>
+                <span>Interactive Pressure vs Time, Flow Rate, and Historical Trend charts with unit toggles.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5">check_circle</span>
+                <span>Interactive pipeline network map with node health scores (0–100) and joint inspection tips.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5">check_circle</span>
+                <span>Automated technical leakage reports and field inspection status tracking with notes.</span>
+              </li>
+            </ul>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant">
+            <a href="#engineer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+              <span>Preview Engineer Dashboard</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#16243B"></rect>
+            <rect x="7" y="6" width="10" height="3" rx="1" fill="#06B6D4"></rect>
+            <path d="M9 9H15V22H27V28H9V9Z" fill="#FFFFFF"></path>
+            <rect x="27" y="20" width="3" height="10" rx="1" fill="#06B6D4"></rect>
+            <path d="M11.5 11.5H12.5V24.5H25V25.5H11.5V11.5Z" fill="#0284C7"></path>
+            <path d="M17.5 22L19 24.5L17.8 26.2L19.4 28" stroke="#0B1F3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="19" cy="24.5" r="2.6" fill="#DC2626"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-primary">LeakAlert</span>
+        </div>
+        <p class="font-body text-body-md text-light-inverse-primary max-w-md">
+          Smart water pipeline leakage detection and telemetry monitoring prototype for early anomaly identification and inspection planning.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-primary mb-1">Platform</span>
+        <a href="#home" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">Home</a>
+        <a href="#about" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">About LeakAlert</a>
+        <a href="#how-it-works" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">How It Works</a>
+        <a href="#features" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">Features</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-primary mb-1">Workspaces</span>
+        <a href="#role" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">Role Selection</a>
+        <a href="#guest" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">Guest Dashboard</a>
+        <a href="#engineer" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary">Engineer Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</div>
+<div id="view-role" class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col view-off">
+
+  <!-- Top Navigation -->
+  <header class="bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#home" class="flex items-center gap-gutter-sm">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0B1F3A"></rect>
+          <rect x="7" y="6" width="10" height="3" rx="1" fill="#06B6D4"></rect>
+          <path d="M9 9H15V22H27V28H9V9Z" fill="#FFFFFF"></path>
+          <rect x="27" y="20" width="3" height="10" rx="1" fill="#06B6D4"></rect>
+          <path d="M11.5 11.5H12.5V24.5H25V25.5H11.5V11.5Z" fill="#0284C7"></path>
+          <path d="M17.5 22L19 24.5L17.8 26.2L19.4 28" stroke="#0B1F3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="24.5" r="2.6" fill="#DC2626"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">LeakAlert</span>
+      </a>
+
+      <a href="#home" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-gutter-lg py-section">
+    <div class="w-full max-w-4xl flex flex-col gap-gutter-xl">
+      <div class="text-center flex flex-col items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+          Simulated Prototype Access — No Login Required
+        </span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+          Choose Your LeakAlert Workspace
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+          Select how you would like to use the platform. You can switch between Guest and Engineering views at any time.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+        <!-- Guest Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border-2 border-light-outline-variant hover:border-normal-teal rounded-lg p-gutter-xl shadow-sm hover:shadow-md transition-all duration-state-change flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="w-14 h-14 rounded-md bg-normal-teal-container text-on-normal-teal-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[30px]">person_search</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary mb-gutter-xs">GUEST</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+                For individuals who want to check potential pipeline leakage and find nearby repair assistance.
+              </p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal">upload_file</span>
+                <span>Upload &amp; validate CSV pressure/flow files</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal">location_on</span>
+                <span>Search neighbourhood pipeline status maps</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-normal-teal">build</span>
+                <span>View sample nearby repair service options</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-md">
+            <a href="#guest" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue as Guest</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Engineer / Repair Team Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border-2 border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-xl shadow-sm hover:shadow-md transition-all duration-state-change flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="w-14 h-14 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[30px]">engineering</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary mb-gutter-xs">ENGINEER / REPAIR TEAM</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+                For technical professionals who monitor pipeline networks, analyse sensor readings and investigate suspected leakage.
+              </p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary">monitoring</span>
+                <span>Interactive pressure, flow &amp; trend charts</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary">hub</span>
+                <span>Network map, health scores &amp; diagnostics</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary">description</span>
+                <span>Automated technical reports &amp; inspection notes</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-md">
+            <a href="#engineer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue as Engineer</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+
+
+
+
+</div>
+<div id="view-guest" class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col view-off">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#0B1F3A"></rect>
+            <rect x="7" y="6" width="10" height="3" rx="1" fill="#06B6D4"></rect>
+            <path d="M9 9H15V22H27V28H9V9Z" fill="#FFFFFF"></path>
+            <rect x="27" y="20" width="3" height="10" rx="1" fill="#06B6D4"></rect>
+            <path d="M11.5 11.5H12.5V24.5H25V25.5H11.5V11.5Z" fill="#0284C7"></path>
+            <path d="M17.5 22L19 24.5L17.8 26.2L19.4 28" stroke="#0B1F3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="19" cy="24.5" r="2.6" fill="#DC2626"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-primary">LeakAlert</span>
+        </a>
+        <span class="px-2.5 py-1 rounded-full bg-normal-teal-container text-on-normal-teal-container font-label text-label-md">Guest Workspace</span>
+      </div>
+
+      <nav aria-label="Guest Navigation" class="flex flex-wrap items-center gap-gutter-xs" id="guest-nav">
+        <button type="button" data-tab="csv" class="guest-tab px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">CSV Data Analysis</button>
+        <button type="button" data-tab="map" class="guest-tab px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Location-Based Mapping</button>
+        <button type="button" data-tab="repair" class="guest-tab px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">Repair Assistance</button>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#role" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+          <span>Switch Role</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-xl">
+
+    <!-- TAB 2: CSV DATA ANALYSIS -->
+    <section id="tab-csv" class="guest-panel flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">CSV Sensor Data Analysis</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Expected fields: <span class="font-mono text-mono-md text-light-primary">Timestamp, Pipeline_ID, Pressure, Flow_Rate</span> and optional <span class="font-mono text-mono-md text-light-primary">Location</span>.
+          </p>
+        </div>
+        <button type="button" id="guest-load-sample-btn" class="inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">science</span>
+          <span>Load Sample CSV Dataset</span>
+        </button>
+      </div>
+
+      <!-- Drag & Drop Upload Box -->
+      <div id="guest-dropzone" class="bg-light-surface border-2 border-dashed border-light-outline-variant hover:border-electric-blue rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md transition-colors duration-state-change cursor-pointer">
+        <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[26px]">cloud_upload</span>
+        </div>
+        <div>
+          <p class="font-title text-title-lg text-light-primary">Drag &amp; drop your CSV file here</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Supports pressure in PSI and flow rate in L/min. Missing or invalid rows are handled gracefully.</p>
+        </div>
+        <label class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">folder_open</span>
+          <span>Browse CSV File</span>
+          <input type="file" id="guest-csv-input" accept=".csv,text/csv" class="sr-only">
+        </label>
+        <p id="guest-file-name" class="font-mono text-mono-md text-light-secondary hidden"></p>
+      </div>
+
+      <!-- Validation Status Banner -->
+      <div id="guest-validation-banner" class="hidden rounded-md p-gutter-md border flex items-start justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span id="guest-validation-icon" class="material-symbols-outlined text-[20px] mt-0.5">check_circle</span>
+          <div>
+            <p id="guest-validation-title" class="font-label text-label-lg"></p>
+            <p id="guest-validation-detail" class="font-body text-body-md"></p>
+          </div>
+        </div>
+        <button type="button" id="guest-start-analysis-btn" class="shrink-0 inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+          <span>Start Analysis</span>
+        </button>
+      </div>
+
+      <!-- CSV Preview Table -->
+      <div id="guest-preview-wrap" class="hidden bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-primary">Sensor Readings Preview</h2>
+          <span id="guest-preview-count" class="font-label text-label-md text-light-on-surface-variant"></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Timestamp</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pipeline ID</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pressure (PSI)</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Flow Rate (L/min)</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Location</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Leak Status</th>
+              </tr>
+            </thead>
+            <tbody id="guest-preview-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analysis Results -->
+      <div id="guest-results-wrap" class="hidden flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-primary">Detected Leaks</h2>
+          <div id="guest-results-summary" class="flex flex-wrap gap-gutter-sm"></div>
+        </div>
+        <div id="guest-results-cards" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+        <div id="guest-repair-cta" class="hidden bg-leak-red-container border border-leak-red rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-on-leak-red-container mt-0.5">build_circle</span>
+            <div>
+              <p class="font-title text-title-md text-on-leak-red-container">Leakage Suspected with Location Data</p>
+              <p class="font-body text-body-md text-on-leak-red-container">Note: This is a suspected anomaly based on pressure/flow thresholds, not a confirmed pipe break. View sample nearby repair services for assistance.</p>
+            </div>
+          </div>
+          <button type="button" onclick="switchGuestTab(&#39;repair&#39;)" class="shrink-0 px-5 py-2.5 rounded bg-leak-red text-light-on-error font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            View Repair Assistance
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LOCATION-BASED MAPPING -->
+    <section id="tab-map" class="guest-panel hidden flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Location-Based Pipeline Mapping</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Enter a sample area or click a pipeline marker to inspect local pressure alerts. (Demonstration map — not live underground GIS.)
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" id="guest-map-search" placeholder="Search Koramangala, Whitefield..." class="pl-10 pr-4 py-2 rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-electric-blue focus:ring-1 focus:ring-electric-blue w-72">
+          </div>
+          <button type="button" id="guest-map-search-btn" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">Search</button>
+        </div>
+      </div>
+
+      <div id="guest-chips" class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-light-on-surface-variant">Quick Areas:</span>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="All">All Sectors</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Sector 4">Sector 4</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="North District">North District</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Oakwood">Oakwood</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Koramangala">Koramangala</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Indiranagar">Indiranagar</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Whitefield">Whitefield</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Jayanagar">Jayanagar</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="HSR Layout">HSR Layout</button>
+        <button type="button" class="guest-area-chip px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue" data-area="Electronic City">Electronic City</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Interactive SVG Map -->
+        <div class="lg:col-span-8 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <span class="font-title text-title-md text-light-primary">Neighbourhood Pipeline Schematic (Sample)</span>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-3 h-3 rounded-full bg-leak-red"></span>Red: Leakage Suspected</span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-3 h-3 rounded-full bg-warning-amber"></span>Orange: Potential Leak</span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-3 h-3 rounded-full bg-normal-teal"></span>Green: Normal</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 760 560" class="w-full h-auto rounded bg-light-background border border-light-outline-variant" role="img" id="guest-map-static" aria-label="Interactive Neighbourhood Pipeline Map">
+            <!-- Grid lines -->
+            <path d="M0 100 H760 M0 200 H760 M0 300 H760 M0 400 H760 M0 500 H760 M190 0 V560 M380 0 V560 M570 0 V560" stroke="#E2E8F0" stroke-width="1"></path>
+            <!-- Zone labels -->
+            <text x="24" y="30" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">NORTH DISTRICT</text>
+            <text x="220" y="30" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">SECTOR 4</text>
+            <text x="510" y="30" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">OAKWOOD AVENUE</text>
+
+            <!-- Normal Pipeline (Green/Teal) PL-101 -->
+            <path d="M60 120 H260 V190" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-101&#39;)"></path>
+            <!-- Leakage Suspected Pipeline (Red) PL-104 -->
+            <path d="M260 190 H460 V260" stroke="#DC2626" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-104&#39;)"></path>
+            <!-- Abnormal Readings Pipeline (Orange/Amber) PL-208 -->
+            <path d="M460 190 H680 V120" stroke="#F97316" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-208&#39;)"></path>
+            <!-- Normal Pipeline (Green/Teal) PL-302 -->
+            <path d="M120 310 H640" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-302&#39;)"></path>
+
+            <!-- Interactive Nodes -->
+            <g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-101&#39;)">
+              <circle cx="150" cy="120" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"></circle>
+              <text x="150" y="152" text-anchor="middle" fill="#0B1F3A" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-101</text>
+            </g>
+            <g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-104&#39;)">
+              <circle cx="360" cy="190" r="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"></circle>
+              <circle cx="360" cy="190" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"></circle>
+              <text x="360" y="226" text-anchor="middle" fill="#991B1B" font-size="12" font-family="Source Code Pro, monospace" font-weight="700">PL-104 (LEAK)</text>
+            </g>
+            <g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-208&#39;)">
+              <circle cx="570" cy="190" r="14" fill="#F97316" stroke="#FFFFFF" stroke-width="3"></circle>
+              <text x="570" y="222" text-anchor="middle" fill="#9A3412" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-208</text>
+            </g>
+            <g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-302&#39;)">
+              <circle cx="380" cy="310" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"></circle>
+              <text x="380" y="342" text-anchor="middle" fill="#0B1F3A" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-302</text>
+            </g>
+                      <!-- Bengaluru sample areas -->
+            <text x="24" y="372" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">BENGALURU — SAMPLE AREAS</text>
+            <path d="M60 420 H240" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-611&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-611&#39;)"><circle cx="150" cy="420" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"></circle><text x="150" y="396" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">Koramangala</text><text x="150" y="454" text-anchor="middle" fill="#0B1F3A" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-611</text></g>
+            <path d="M290 420 H470" stroke="#F97316" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-612&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-612&#39;)"><circle cx="380" cy="420" r="14" fill="#F97316" stroke="#FFFFFF" stroke-width="3"></circle><text x="380" y="396" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">Indiranagar</text><text x="380" y="454" text-anchor="middle" fill="#9A3412" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-612</text></g>
+            <path d="M520 420 H700" stroke="#DC2626" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-613&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-613&#39;)"><circle cx="610" cy="420" r="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"></circle><circle cx="610" cy="420" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"></circle><text x="610" y="396" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">Whitefield</text><text x="610" y="454" text-anchor="middle" fill="#991B1B" font-size="12" font-family="Source Code Pro, monospace" font-weight="700">PL-613 (LEAK)</text></g>
+            <path d="M60 510 H240" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-614&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-614&#39;)"><circle cx="150" cy="510" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"></circle><text x="150" y="486" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">Jayanagar</text><text x="150" y="544" text-anchor="middle" fill="#0B1F3A" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-614</text></g>
+            <path d="M290 510 H470" stroke="#F97316" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-615&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-615&#39;)"><circle cx="380" cy="510" r="14" fill="#F97316" stroke="#FFFFFF" stroke-width="3"></circle><text x="380" y="486" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">HSR Layout</text><text x="380" y="544" text-anchor="middle" fill="#9A3412" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-615</text></g>
+            <path d="M520 510 H700" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer hover:opacity-80" onclick="selectGuestMapNode(&#39;PL-616&#39;)"></path>
+<g class="cursor-pointer" onclick="selectGuestMapNode(&#39;PL-616&#39;)"><circle cx="610" cy="510" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"></circle><text x="610" y="486" text-anchor="middle" fill="#44474D" font-size="12" font-family="Instrument Sans, sans-serif" font-weight="600">Electronic City</text><text x="610" y="544" text-anchor="middle" fill="#0B1F3A" font-size="12" font-family="Source Code Pro, monospace" font-weight="600">PL-616</text></g>
+          </svg>
+<svg id="guest-map-live" viewBox="0 0 760 300" class="hidden w-full h-auto rounded bg-light-background border border-light-outline-variant" role="img" aria-label="Pipeline map from your CSV"></svg>
+        </div>
+
+        <!-- Selected Pipeline Details -->
+        <aside class="lg:col-span-4 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" id="guest-map-detail">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md font-semibold text-light-primary" id="gm-id">PL-104</span>
+            <span id="gm-badge" class="px-2.5 py-1 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">Leakage Suspected</span>
+          </div>
+          <div>
+            <h2 class="font-title text-title-lg text-light-primary" id="gm-area">Sector 4 — Main Feeder</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" id="gm-desc">
+              Significant pressure drop (-18.4 PSI) paired with elevated flow rate (318 L/min). Suspected underground joint leak.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="bg-light-background rounded p-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Pressure</span>
+              <span class="font-mono text-mono-md font-semibold text-light-primary tabular-nums" id="gm-pressure">26.8 PSI</span>
+            </div>
+            <div class="bg-light-background rounded p-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Flow Rate</span>
+              <span class="font-mono text-mono-md font-semibold text-light-primary tabular-nums" id="gm-flow">318.0 L/min</span>
+            </div>
+          </div>
+          <button type="button" onclick="switchGuestTab(&#39;repair&#39;)" id="gm-repair-btn" class="w-full py-2.5 px-4 rounded bg-leak-red text-light-on-error font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            Find Nearby Repair Assistance
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: NEARBY REPAIR ASSISTANCE -->
+    <section id="tab-repair" class="guest-panel hidden flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Nearby Repair Assistance</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Sample repair service recommendations shown for areas with suspected leakage. All listings below are clearly labelled prototype sample data.
+          </p>
+        </div>
+        <select id="guest-repair-filter" class="rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface px-3.5 py-2 focus:border-electric-blue focus:ring-1 focus:ring-electric-blue">
+          <option value="All">All Sample Areas</option>
+          <option value="Sector 4">Sector 4</option>
+          <option value="North District">North District</option>
+          <option value="Oakwood">Oakwood</option>
+          <option value="Koramangala">Koramangala</option>
+          <option value="Indiranagar">Indiranagar</option>
+          <option value="Whitefield">Whitefield</option>
+          <option value="Jayanagar">Jayanagar</option>
+          <option value="HSR Layout">HSR Layout</option>
+          <option value="Electronic City">Electronic City</option>
+        </select>
+      </div>
+
+      <div id="guest-repair-flagged" class="hidden flex flex-wrap items-center gap-gutter-sm"></div>
+      <div id="guest-repair-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+    </section>
+
+  </main>
+
+
+  
+
+
+</div>
+<div id="view-engineer" class="bg-light-background text-light-on-background font-body min-h-screen flex view-off">
+
+  <!-- Persistent Engineer Sidebar -->
+  <aside class="w-72 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] flex flex-col justify-between border-r border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <a href="#home" class="flex items-center gap-gutter-sm">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#16243B"></rect>
+          <rect x="7" y="6" width="10" height="3" rx="1" fill="#06B6D4"></rect>
+          <path d="M9 9H15V22H27V28H9V9Z" fill="#FFFFFF"></path>
+          <rect x="27" y="20" width="3" height="10" rx="1" fill="#06B6D4"></rect>
+          <path d="M11.5 11.5H12.5V24.5H25V25.5H11.5V11.5Z" fill="#0284C7"></path>
+          <path d="M17.5 22L19 24.5L17.8 26.2L19.4 28" stroke="#0B1F3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="24.5" r="2.6" fill="#DC2626"></circle>
+        </svg>
+        <div>
+          <span class="font-headline text-headline-sm text-light-on-primary block leading-none">LeakAlert</span>
+          <span class="font-label text-label-md text-cyan-accent">Engineer Portal</span>
+        </div>
+      </a>
+
+      <nav aria-label="Engineer Navigation" class="flex flex-col gap-1">
+        <button type="button" data-etab="dashboard" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg bg-light-secondary text-light-on-secondary text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" data-etab="csv" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">table_chart</span>
+          <span>CSV Analysis</span>
+        </button>
+        <button type="button" data-etab="analytics" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">monitoring</span>
+          <span>Sensor Analytics</span>
+        </button>
+        <button type="button" data-etab="map" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+          <span>Pipeline Map</span>
+        </button>
+        <button type="button" data-etab="reports" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          <span>Leakage Reports</span>
+        </button>
+        <button type="button" data-etab="health" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+          <span>Pipeline Health</span>
+        </button>
+        <button type="button" data-etab="history" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span>Historical Data</span>
+        </button>
+        <button type="button" data-etab="inspections" class="eng-nav-btn flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg text-light-inverse-primary hover:bg-dark-surface-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+          <span>Inspection Management</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-gutter-lg border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+      <a href="#role" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-md text-light-inverse-primary hover:text-light-on-primary">
+        <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+        <span>Switch Role</span>
+      </a>
+      <a href="#home" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-md text-light-inverse-primary hover:text-light-on-primary">
+        <span class="material-symbols-outlined text-[18px]">home</span>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 id="eng-page-title" class="font-headline text-headline-md text-light-primary">Engineering Overview</h1>
+        <p class="font-body text-label-md text-light-on-surface-variant">Demonstration Telemetry Dataset • Suspected anomalies require field verification</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-3 py-1 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">2 Critical Alerts</span>
+        <span class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Sample Prototype</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl">
+
+      <!-- 1. DASHBOARD OVERVIEW -->
+      <section id="epanel-dashboard" class="eng-panel flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Pipelines Monitored</span>
+            <span id="kpi-total" class="font-headline text-headline-lg text-light-primary tabular-nums">12</span>
+            <span id="kpi-total-sub" class="font-label text-label-md text-light-secondary">4 Sectors (Sample)</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant">Suspected Leaks</span>
+            <span id="kpi-leaks" class="font-headline text-headline-lg text-leak-red tabular-nums">3</span>
+            <span id="kpi-leaks-sub" class="font-label text-label-md text-on-leak-red-container">Unconfirmed anomalies</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant">Critical Alerts</span>
+            <span id="kpi-crit" class="font-headline text-headline-lg text-leak-red tabular-nums">2</span>
+            <span id="kpi-crit-sub" class="font-label text-label-md text-on-leak-red-container">PL-104, PL-509</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant">Normal Pipelines</span>
+            <span id="kpi-norm" class="font-headline text-headline-lg text-normal-teal tabular-nums">7</span>
+            <span id="kpi-norm-sub" class="font-label text-label-md text-on-normal-teal-container">Within baseline</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant">Pending Inspections</span>
+            <span id="kpi-pend" class="font-headline text-headline-lg text-warning-amber tabular-nums">4</span>
+            <span id="kpi-pend-sub" class="font-label text-label-md text-on-warning-amber-container">Field queue</span>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+            <div class="flex items-center justify-between mb-gutter-md">
+              <h2 class="font-title text-title-lg text-light-primary">Recent Flagged Telemetry (Sample)</h2>
+              <button type="button" onclick="switchEngTab(&#39;csv&#39;)" class="font-label text-label-md text-light-secondary hover:underline">Open Full CSV Table</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-3 py-2.5 font-label text-label-md text-light-on-surface-variant uppercase">Pipeline</th>
+                    <th class="px-3 py-2.5 font-label text-label-md text-light-on-surface-variant uppercase">Pressure</th>
+                    <th class="px-3 py-2.5 font-label text-label-md text-light-on-surface-variant uppercase">Flow Rate</th>
+                    <th class="px-3 py-2.5 font-label text-label-md text-light-on-surface-variant uppercase">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="eng-dash-tbody" class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-3 py-2.5 font-mono text-mono-md font-semibold text-light-primary">PL-104</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">26.8 PSI</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">318.0 L/min</td>
+                    <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">Leakage Suspected</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5 font-mono text-mono-md font-semibold text-light-primary">PL-509</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">24.1 PSI</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">340.5 L/min</td>
+                    <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">Leakage Suspected</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5 font-mono text-mono-md font-semibold text-light-primary">PL-208</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">35.1 PSI</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">245.5 L/min</td>
+                    <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-warning-amber-container text-on-warning-amber-container font-label text-label-md">Potential Leak</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5 font-mono text-mono-md font-semibold text-light-primary">PL-101</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">44.2 PSI</td>
+                    <td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">175.0 L/min</td>
+                    <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full bg-normal-teal-container text-on-normal-teal-container font-label text-label-md">Normal</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-primary">Smart Inspection Suggestions</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Advisory recommendations (not confirmed diagnoses):</p>
+            <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface">
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-background">
+                <span class="material-symbols-outlined text-[18px] text-leak-red mt-0.5">priority_high</span>
+                <span>Inspect <strong class="font-mono">PL-104</strong> &amp; <strong class="font-mono">PL-509</strong> joints where pressure dropped &gt;15 PSI.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-background">
+                <span class="material-symbols-outlined text-[18px] text-warning-amber mt-0.5">compare_arrows</span>
+                <span>Compare current <strong class="font-mono">PL-208</strong> flow against 7-day night-minimum baseline.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-background">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5">sensors</span>
+                <span>Verify pressure transducer calibration on <strong class="font-mono">PL-410</strong> before dispatch.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ADVANCED CSV ANALYSIS -->
+      <section id="epanel-csv" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-primary">Upload &amp; Validate Engineering CSV</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Filter by Pipeline ID, Date, Status, or Severity. Missing values are flagged without breaking analysis.</p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">upload_file</span>
+              <span>Upload CSV</span>
+              <input type="file" id="eng-csv-input" accept=".csv" class="sr-only">
+            </label>
+            <button type="button" id="eng-reset-csv-btn" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Reset Sample Data</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-4 gap-gutter-md">
+          <input type="text" id="eng-filter-pid" placeholder="Filter Pipeline ID (e.g. PL-104)" class="rounded border-light-outline-variant text-body-md px-3 py-2">
+          <input type="text" id="eng-filter-date" placeholder="Filter Date (e.g. 2026-12-09)" class="rounded border-light-outline-variant text-body-md px-3 py-2">
+          <select id="eng-filter-status" class="rounded border-light-outline-variant text-body-md px-3 py-2">
+            <option value="All">All Statuses</option>
+            <option value="Leakage Suspected">Leakage Suspected</option>
+            <option value="Potential Leak">Potential Leak</option>
+            <option value="Normal">Normal</option>
+          </select>
+          <select id="eng-filter-severity" class="rounded border-light-outline-variant text-body-md px-3 py-2">
+            <option value="All">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Timestamp</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pipeline ID</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pressure</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Flow Rate</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Location</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Status &amp; Severity</th>
+              </tr>
+            </thead>
+            <tbody id="eng-csv-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. SENSOR ANALYTICS -->
+      <section id="epanel-analytics" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface border border-light-outline-variant rounded-md p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <label class="font-label text-label-md text-light-on-surface">Pipeline Filter:</label>
+            <select id="chart-pipeline-filter" class="rounded border-light-outline-variant text-body-md px-3 py-1.5">
+              <option value="PL-104">PL-104 (Sector 4 — Leakage Suspected)</option>
+              <option value="PL-101">PL-101 (North District — Normal)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label class="font-label text-label-md text-light-on-surface">Time Range:</label>
+            <select id="chart-date-filter" class="rounded border-light-outline-variant text-body-md px-3 py-1.5">
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+            <h3 class="font-title text-title-md text-light-primary mb-gutter-sm">Pressure vs Time (PSI)</h3>
+            <canvas id="chart-pressure" height="190"></canvas>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+            <h3 class="font-title text-title-md text-light-primary mb-gutter-sm">Flow Rate vs Time (L/min)</h3>
+            <canvas id="chart-flow" height="190"></canvas>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+            <h3 class="font-title text-title-md text-light-primary mb-gutter-sm">Pressure &amp; Flow Comparison</h3>
+            <canvas id="chart-compare" height="190"></canvas>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+            <h3 class="font-title text-title-md text-light-primary mb-gutter-sm">Historical Leakage Trends &amp; Health Score</h3>
+            <canvas id="chart-trends" height="190"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PIPELINE NETWORK MAP -->
+      <section id="epanel-map" class="eng-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-8 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+          <div class="flex items-center justify-between mb-gutter-md">
+            <h2 class="font-title text-title-lg text-light-primary">Network Schematic (Select Any Pipeline)</h2>
+            <span class="font-label text-label-md text-light-on-surface-variant">Sample Topology</span>
+          </div>
+          <svg id="eng-map-static" viewBox="0 0 760 400" class="w-full h-auto rounded bg-light-background border border-light-outline-variant">
+            <path d="M0 100 H760 M0 200 H760 M0 300 H760 M190 0 V400 M380 0 V400 M570 0 V400" stroke="#E2E8F0" stroke-width="1"></path>
+            <path d="M50 110 H260 V190" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-101&#39;)"></path>
+            <path d="M260 190 H460 V260" stroke="#DC2626" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-104&#39;)"></path>
+            <path d="M460 190 H680 V120" stroke="#F97316" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-208&#39;)"></path>
+            <path d="M120 310 H430 V260" stroke="#DC2626" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-509&#39;)"></path>
+            <path d="M430 310 H680" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none" class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-302&#39;)"></path>
+
+            <g class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-101&#39;)"><circle cx="150" cy="110" r="13" fill="#16A34A" stroke="#FFF" stroke-width="3"></circle><text x="150" y="90" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#0B1F3A" font-weight="600">PL-101</text></g>
+            <g class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-104&#39;)"><circle cx="360" cy="190" r="14" fill="#DC2626" stroke="#FFF" stroke-width="3"></circle><text x="360" y="168" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#991B1B" font-weight="700">PL-104</text></g>
+            <g class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-208&#39;)"><circle cx="570" cy="190" r="13" fill="#F97316" stroke="#FFF" stroke-width="3"></circle><text x="570" y="168" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#9A3412" font-weight="600">PL-208</text></g>
+            <g class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-509&#39;)"><circle cx="280" cy="310" r="14" fill="#DC2626" stroke="#FFF" stroke-width="3"></circle><text x="280" y="340" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#991B1B" font-weight="700">PL-509</text></g>
+            <g class="cursor-pointer" onclick="selectEngPipeline(&#39;PL-302&#39;)"><circle cx="560" cy="310" r="13" fill="#16A34A" stroke="#FFF" stroke-width="3"></circle><text x="560" y="340" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#0B1F3A" font-weight="600">PL-302</text></g>
+          </svg>
+<svg id="eng-map-live" viewBox="0 0 760 300" class="hidden w-full h-auto rounded bg-light-background border border-light-outline-variant" role="img" aria-label="Pipeline map from your CSV"></svg>
+        </div>
+
+        <aside class="lg:col-span-4 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span id="em-id" class="font-mono text-title-lg font-bold text-light-primary">PL-104</span>
+            <span id="em-status" class="px-2.5 py-1 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">Leakage Suspected</span>
+          </div>
+          <p id="em-loc" class="font-body text-body-md text-light-on-surface-variant">Sector 4 Main Trunk • 12.9784, 77.6408</p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-background p-gutter-sm rounded"><span class="block text-label-md text-light-on-surface-variant">Pressure</span><span id="em-press" class="font-mono font-semibold tabular-nums">26.8 PSI</span></div>
+            <div class="bg-light-background p-gutter-sm rounded"><span class="block text-label-md text-light-on-surface-variant">Flow Rate</span><span id="em-flow" class="font-mono font-semibold tabular-nums">318.0 L/min</span></div>
+            <div class="bg-light-background p-gutter-sm rounded"><span class="block text-label-md text-light-on-surface-variant">Health Score</span><span id="em-score" class="font-mono font-semibold tabular-nums">42 / 100</span></div>
+            <div class="bg-light-background p-gutter-sm rounded"><span class="block text-label-md text-light-on-surface-variant">7d Anomalies</span><span id="em-hist" class="font-mono font-semibold tabular-nums">5 events</span></div>
+          </div>
+          <p id="em-note" class="font-body text-body-md text-light-on-surface"></p>
+        </aside>
+      </section>
+
+      <!-- 5. AUTOMATED TECHNICAL REPORTS -->
+      <section id="epanel-reports" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <div id="report-toast" class="hidden bg-normal-teal-container border border-normal-teal text-on-normal-teal-container rounded-md p-gutter-md font-label text-label-lg">
+          Report copied to clipboard (Demonstration export).
+        </div>
+        <div id="eng-reports-list" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg"></div>
+      </section>
+
+      <!-- 6. PIPELINE HEALTH SCORE & RECOMMENDATIONS -->
+      <section id="epanel-health" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-secondary mt-0.5">info</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            <strong class="text-light-on-surface">Demonstration Score Disclaimer:</strong> Health scores (0–100) are calculated from sample pressure/flow deviations for prototype demonstration only and are not a certified engineering assessment.
+          </p>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pipeline ID</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Health Score</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Category</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Recent Abnormalities</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Inspection Priority</th>
+              </tr>
+            </thead>
+            <tbody id="eng-health-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+          <h2 class="font-title text-title-lg text-light-primary mb-gutter-sm">Smart Inspection Recommendations (Suggestions Only)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md text-body-md text-light-on-surface-variant">
+            <div class="p-gutter-md rounded bg-light-background border border-light-outline-variant">1. Inspect sections with significant pressure drops (&gt;12 PSI below baseline).</div>
+            <div class="p-gutter-md rounded bg-light-background border border-light-outline-variant">2. Compare current flow readings against historical night-time minimum flow.</div>
+            <div class="p-gutter-md rounded bg-light-background border border-light-outline-variant">3. Verify pressure transducer accuracy before scheduling excavation.</div>
+            <div class="p-gutter-md rounded bg-light-background border border-light-outline-variant">4. Inspect nearby pipeline joints and valves; prioritise repeated abnormalities.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. HISTORICAL ANALYSIS -->
+      <section id="epanel-history" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-primary">Historical Readings &amp; Pattern Comparison</h2>
+          <select id="eng-history-filter" class="rounded border-light-outline-variant text-body-md px-3 py-1.5">
+            <option value="All">All Pipelines</option>
+            <option value="PL-104">PL-104</option>
+            <option value="PL-509">PL-509</option>
+            <option value="PL-208">PL-208</option>
+            <option value="PL-101">PL-101</option>
+          </select>
+        </div>
+        <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Period</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Pipeline ID</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Avg Pressure</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Avg Flow</th>
+                <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant uppercase">Repeated Pattern</th>
+              </tr>
+            </thead>
+            <tbody id="eng-history-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. INSPECTION MANAGEMENT -->
+      <section id="epanel-inspections" class="eng-panel hidden flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-primary">Field Inspection Status &amp; Engineer Notes</h2>
+        <div id="eng-inspections-list" class="grid grid-cols-1 gap-gutter-md"></div>
+      </section>
+
+    </main>
+  </div>
+
+  
+
+
+</div>
+<script>
+
+    const SAMPLE_GUEST_CSV = [
+      { timestamp: '2026-12-09 06:00', pipelineId: 'PL-101', pressure: 44.2, flow: 175.0, location: 'North District (12.9716, 77.5946)' },
+      { timestamp: '2026-12-09 06:05', pipelineId: 'PL-104', pressure: 26.8, flow: 318.0, location: 'Sector 4 (12.9784, 77.6408)' },
+      { timestamp: '2026-12-09 06:10', pipelineId: 'PL-208', pressure: 35.1, flow: 245.5, location: 'Oakwood Avenue (12.9610, 77.6102)' },
+      { timestamp: '2026-12-09 06:15', pipelineId: 'PL-302', pressure: 43.8, flow: 180.2, location: 'Riverside Park (12.9550, 77.5850)' },
+      { timestamp: '2026-12-09 06:20', pipelineId: 'PL-104', pressure: 25.9, flow: 324.6, location: 'Sector 4 (12.9784, 77.6408)' },
+      { timestamp: '2026-12-09 06:25', pipelineId: 'PL-410', pressure: null, flow: 190.0, location: 'West Gate' }
+    ];
+
+    const GUEST_MAP_NODES = {
+      'PL-101': { id: 'PL-101', area: 'North District — Zone A', status: 'Normal', badgeClass: 'bg-normal-teal-container text-on-normal-teal-container', pressure: '44.2 PSI', flow: '175.0 L/min', desc: 'Pressure and flow remain within normal operating thresholds (40–48 PSI).', showRepair: false },
+      'PL-104': { id: 'PL-104', area: 'Sector 4 — Main Feeder', status: 'Leakage Suspected', badgeClass: 'bg-leak-red-container text-on-leak-red-container', pressure: '26.8 PSI', flow: '318.0 L/min', desc: 'Significant pressure drop (-18.4 PSI) paired with elevated flow rate. Suspected underground joint leak.', showRepair: true },
+      'PL-208': { id: 'PL-208', area: 'Oakwood Avenue — Branch 2', status: 'Potential Leak', badgeClass: 'bg-warning-amber-container text-on-warning-amber-container', pressure: '35.1 PSI', flow: '245.5 L/min', desc: 'Moderate pressure dip and fluctuating flow. Recommend monitoring and sensor verification.', showRepair: true },
+      'PL-302': { id: 'PL-302', area: 'Riverside Park — South Line', status: 'Normal', badgeClass: 'bg-normal-teal-container text-on-normal-teal-container', pressure: '43.8 PSI', flow: '180.2 L/min', desc: 'Steady baseline flow and healthy line pressure.', showRepair: false },
+      'PL-611': { id: 'PL-611', area: 'Koramangala — 5th Block Distribution Line', status: 'Normal', badgeClass: 'bg-normal-teal-container text-on-normal-teal-container', pressure: '44.6 PSI', flow: '176.4 L/min', desc: 'Pressure and flow are within the expected baseline for this sample line.', showRepair: false },
+      'PL-612': { id: 'PL-612', area: 'Indiranagar — 100 Feet Road Main', status: 'Potential Leak', badgeClass: 'bg-warning-amber-container text-on-warning-amber-container', pressure: '36.4 PSI', flow: '238.9 L/min', desc: 'Pressure is lower and flow higher than baseline. Worth a follow-up inspection (sample reading).', showRepair: true },
+      'PL-613': { id: 'PL-613', area: 'Whitefield — ITPL Road Feeder', status: 'Leakage Suspected', badgeClass: 'bg-leak-red-container text-on-leak-red-container', pressure: '27.9 PSI', flow: '312.4 L/min', desc: 'Pressure is about 16 PSI below baseline with elevated flow. Suspected underground joint leak (sample reading).', showRepair: true },
+      'PL-614': { id: 'PL-614', area: 'Jayanagar — 4th Block Line', status: 'Normal', badgeClass: 'bg-normal-teal-container text-on-normal-teal-container', pressure: '43.9 PSI', flow: '171.6 L/min', desc: 'Pressure and flow are within the expected baseline for this sample line.', showRepair: false },
+      'PL-615': { id: 'PL-615', area: 'HSR Layout — Sector 2 Branch', status: 'Potential Leak', badgeClass: 'bg-warning-amber-container text-on-warning-amber-container', pressure: '35.8 PSI', flow: '252.1 L/min', desc: 'Flow is elevated while pressure sits below baseline. Worth a follow-up inspection (sample reading).', showRepair: true },
+      'PL-616': { id: 'PL-616', area: 'Electronic City — Phase 1 Line', status: 'Normal', badgeClass: 'bg-normal-teal-container text-on-normal-teal-container', pressure: '42.7 PSI', flow: '183.7 L/min', desc: 'Pressure and flow are within the expected baseline for this sample line.', showRepair: false },
+    };
+
+    const SAMPLE_REPAIR_SERVICES = [
+      { name: 'AquaFix Municipal Dispatch (Sample)', phone: '+1 (555) 010-1042 (Sample)', area: 'Sector 4 & North District', availability: 'Verified Sample: 24/7 Emergency Response' },
+      { name: 'MetroPipe Leak Specialists (Sample)', phone: '+1 (555) 014-8820 (Sample)', area: 'Sector 4 & Oakwood', availability: 'Verified Sample: Mon–Sat, 07:00–21:00' },
+      { name: 'HydroSeal Underground Repair (Sample)', phone: '+1 (555) 019-3305 (Sample)', area: 'North District', availability: 'Availability unverified (Sample listing)' },
+      { name: 'CivicFlow Plumbing & Mains (Sample)', phone: '+1 (555) 017-4490 (Sample)', area: 'Oakwood & Riverside', availability: 'Verified Sample: Same-day inspection' },
+      { name: 'Namma Pipe Rescue (Sample)', phone: '+91 80 0000 0101 (Sample)', area: 'Koramangala, Jayanagar & HSR Layout', availability: 'Verified Sample: 24/7 Emergency Response' },
+      { name: 'EastSide Leak Specialists (Sample)', phone: '+91 80 0000 0102 (Sample)', area: 'Indiranagar & Whitefield', availability: 'Verified Sample: Mon–Sat, 07:00–21:00' },
+      { name: 'Silicon City Water Works (Sample)', phone: '+91 80 0000 0103 (Sample)', area: 'Electronic City & HSR Layout', availability: 'Verified Sample: Same-day inspection' },
+      { name: 'Garden City Mains Repair (Sample)', phone: '+91 80 0000 0104 (Sample)', area: 'Whitefield & Koramangala', availability: 'Availability unverified (Sample listing)' }
+    ];
+
+    let parsedGuestRows = [];
+
+    function switchGuestTab(tabId) {
+      document.querySelectorAll('.guest-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.guest-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant', 'hover:bg-light-surface-container-low');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('text-light-on-surface-variant', 'hover:bg-light-surface-container-low');
+        }
+      });
+    }
+
+    document.querySelectorAll('.guest-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchGuestTab(btn.dataset.tab));
+    });
+
+    function loadGuestRows(rows, label) {
+      parsedGuestRows = rows;
+      const fileLabel = document.getElementById('guest-file-name');
+      fileLabel.textContent = 'Loaded: ' + label;
+      fileLabel.classList.remove('hidden');
+
+      const invalidCount = rows.filter(r => r.pressure === null || isNaN(r.pressure) || r.flow === null || isNaN(r.flow)).length;
+      const banner = document.getElementById('guest-validation-banner');
+      const vTitle = document.getElementById('guest-validation-title');
+      const vDetail = document.getElementById('guest-validation-detail');
+      const vIcon = document.getElementById('guest-validation-icon');
+
+      banner.classList.remove('hidden', 'bg-normal-teal-container', 'border-normal-teal', 'bg-warning-amber-container', 'border-warning-amber');
+      if (invalidCount > 0) {
+        banner.classList.add('bg-warning-amber-container', 'border-warning-amber');
+        vIcon.textContent = 'warning';
+        vTitle.textContent = 'CSV Validated with ' + invalidCount + ' Missing/Invalid Reading(s)';
+        vDetail.textContent = (rows.length - invalidCount) + ' valid rows ready for analysis. Incomplete rows will be flagged safely without crashing.';
+      } else {
+        banner.classList.add('bg-normal-teal-container', 'border-normal-teal');
+        vIcon.textContent = 'check_circle';
+        vTitle.textContent = 'CSV Format Validated (' + rows.length + ' rows)';
+        vDetail.textContent = 'All required fields (Timestamp, Pipeline ID, Pressure, Flow Rate) are present.';
+      }
+
+      const tbody = document.getElementById('guest-preview-tbody');
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.timestamp}</td>
+          <td class="px-4 py-3 font-mono text-mono-md font-semibold text-light-primary">${r.pipelineId}</td>
+          <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.pressure !== null && !isNaN(r.pressure) ? r.pressure.toFixed(1) + ' PSI' : '<span class="text-warning-amber font-semibold">Missing</span>'}</td>
+          <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.flow !== null && !isNaN(r.flow) ? r.flow.toFixed(1) + ' L/min' : '<span class="text-warning-amber font-semibold">Missing</span>'}</td>
+          <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">${r.location || 'Not provided'}</td>
+          <td class="px-4 py-3">${(() => { const c = classifyEngRow(r.pressure, r.flow); const cls = c.status === 'Leakage Suspected' ? 'bg-leak-red-container text-on-leak-red-container' : c.status === 'Potential Leak' ? 'bg-warning-amber-container text-on-warning-amber-container' : 'bg-normal-teal-container text-on-normal-teal-container'; return `<span class="px-2.5 py-1 rounded-full font-label text-label-md ${cls}">${c.status}</span>`; })()}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('guest-preview-count').textContent = rows.length + ' rows';
+      document.getElementById('guest-preview-wrap').classList.remove('hidden');
+      document.getElementById('guest-results-wrap').classList.add('hidden');
+    }
+
+    document.getElementById('guest-load-sample-btn').addEventListener('click', () => {
+      loadGuestRows(SAMPLE_GUEST_CSV, 'sample_guest_readings.csv (Demonstration)');
+    });
+
+    function parseCSVText(text) {
+      const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const splitCSVLine = line => {
+        const fields = [];
+        let value = '', quoted = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"' && quoted) { value += '"'; i++; }
+          else if (ch === '"') quoted = !quoted;
+          else if (ch === ',' && !quoted) { fields.push(value.trim()); value = ''; }
+          else value += ch;
+        }
+        fields.push(value.trim());
+        return fields;
+      };
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCSVLine(lines[i]);
+        if (cols.length < 4) continue;
+        const pressure = cols[2] === '' ? null : parseFloat(cols[2]);
+        const flow = cols[3] === '' ? null : parseFloat(cols[3]);
+        rows.push({
+          timestamp: cols[0] || 'Unknown',
+          pipelineId: cols[1] || 'Unknown',
+          pressure: Number.isFinite(pressure) ? pressure : null,
+          flow: Number.isFinite(flow) ? flow : null,
+          location: cols.slice(4).join(', ').replace(/^"|"$/g, '') || 'Not provided'
+        });
+      }
+      return rows;
+    }
+
+    document.getElementById('guest-csv-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rows = parseCSVText(ev.target.result);
+        if (rows.length > 0) loadGuestRows(rows, file.name);
+      };
+      reader.readAsText(file);
+    });
+
+    const dz = document.getElementById('guest-dropzone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-electric-blue', 'bg-light-surface-container-low'); });
+    dz.addEventListener('dragleave', () => { dz.classList.remove('border-electric-blue', 'bg-light-surface-container-low'); });
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('border-electric-blue', 'bg-light-surface-container-low');
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rows = parseCSVText(ev.target.result);
+        if (rows.length > 0) loadGuestRows(rows, file.name);
+      };
+      reader.readAsText(file);
+    });
+
+    // Front-end-only repair booking demo. These are illustrative teams, not real providers.
+    const demoTeamsByRow = {};
+    function getDemoRepairTeams(location) {
+      const area = (location || '').toLowerCase();
+      if (area.includes('whitefield') || area.includes('indiranagar')) return [
+        { name: 'East Bengaluru Pipe Support', coverage: 'Whitefield / Indiranagar' },
+        { name: 'CityFlow Repair Team', coverage: 'East Bengaluru' }
+      ];
+      if (area.includes('jayanagar') || area.includes('banashankari')) return [
+        { name: 'South Bengaluru Pipe Support', coverage: 'Jayanagar / Banashankari' },
+        { name: 'CityFlow Repair Team', coverage: 'South Bengaluru' }
+      ];
+      if (area.includes('koramangala') || area.includes('hsr')) return [
+        { name: 'Central-South Pipe Support', coverage: 'Koramangala / HSR Layout' },
+        { name: 'CityFlow Repair Team', coverage: 'South Bengaluru' }
+      ];
+      if (area.includes('vijayanagar') || area.includes('rajajinagar')) return [
+        { name: 'West Bengaluru Pipe Support', coverage: 'Vijayanagar / Rajajinagar' },
+        { name: 'CityFlow Repair Team', coverage: 'West Bengaluru' }
+      ];
+      if (area.includes('hebbal')) return [
+        { name: 'North Bengaluru Pipe Support', coverage: 'Hebbal' },
+        { name: 'CityFlow Repair Team', coverage: 'North Bengaluru' }
+      ];
+      return [
+        { name: 'Local Pipeline Support (Demo)', coverage: 'Area assignment to be confirmed' },
+        { name: 'CityFlow Repair Team', coverage: 'Bengaluru (demo coverage)' }
+      ];
+    }
+
+    function escapeBookingText(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[ch]);
+    }
+
+    function bookDemoRepair(rowIndex, teamIndex) {
+      const row = parsedGuestRows[rowIndex];
+      const team = demoTeamsByRow[rowIndex] && demoTeamsByRow[rowIndex][teamIndex];
+      if (!row || !team) return;
+
+      let page = document.getElementById('leakalert-booking-page');
+      if (!page) {
+        page = document.createElement('div');
+        page.id = 'leakalert-booking-page';
+        page.className = 'fixed inset-0 z-[9999] overflow-y-auto bg-light-background';
+        document.body.appendChild(page);
+      }
+
+      const pipeline = escapeBookingText(row.pipelineId);
+      const location = escapeBookingText(row.location || 'Not provided');
+      const teamName = escapeBookingText(team.name);
+
+      page.innerHTML = `
+        <div class="min-h-screen flex flex-col">
+          <header class="bg-light-surface border-b border-light-outline-variant px-5 py-4 sm:px-10 flex items-center justify-between">
+            <div>
+              <p class="font-headline text-title-lg text-light-primary">LeakAlert</p>
+              <p class="text-label-md text-light-on-surface-variant">Repair assistance booking</p>
+            </div>
+            <button type="button" id="booking-back-btn" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Back to results</button>
+          </header>
+
+          <main class="w-full max-w-2xl mx-auto px-5 py-8 sm:py-12 flex-1">
+            <p class="text-label-md font-semibold uppercase tracking-wide text-light-on-surface-variant mb-2">Step 1 of 1</p>
+            <h1 class="font-headline text-headline-lg text-light-primary mb-2">Complete Your Repair Booking</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-6">Enter your contact details so the repair request can be identified.</p>
+
+            <section class="rounded-lg border border-light-outline-variant bg-light-surface p-5 mb-6">
+              <h2 class="font-title text-title-md text-light-primary mb-3">Booking Summary</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-md">
+                <div><span class="block text-label-md text-light-on-surface-variant">Pipeline ID</span><strong>${pipeline}</strong></div>
+                <div><span class="block text-label-md text-light-on-surface-variant">Location</span><strong>${location}</strong></div>
+                <div class="sm:col-span-2"><span class="block text-label-md text-light-on-surface-variant">Selected repair team</span><strong>${teamName}</strong></div>
+              </div>
+            </section>
+
+            <form id="leakalert-booking-form" class="rounded-lg border border-light-outline-variant bg-light-surface p-5 sm:p-6 flex flex-col gap-4">
+              <div>
+                <label for="booking-customer-name" class="block font-label text-label-md text-light-primary mb-2">Full Name</label>
+                <input id="booking-customer-name" name="customerName" type="text" autocomplete="name" required maxlength="80" placeholder="Enter your full name" class="w-full rounded-md border border-light-outline-variant bg-light-background px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+              </div>
+              <div>
+                <label for="booking-customer-phone" class="block font-label text-label-md text-light-primary mb-2">Phone Number</label>
+                <input id="booking-customer-phone" name="customerPhone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="Enter your phone number" class="w-full rounded-md border border-light-outline-variant bg-light-background px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <p class="mt-1 text-label-sm text-light-on-surface-variant">Enter 10 to 15 digits, including country code if applicable.</p>
+              </div>
+              <p id="booking-form-error" class="hidden text-label-md text-red-700" role="alert"></p>
+              <button type="submit" class="w-full rounded-md bg-light-primary text-light-on-primary font-label text-label-lg px-5 py-3 hover:opacity-90">Submit Booking Request</button>
+              <p class="text-label-sm text-light-on-surface-variant">Demo only: these details are not saved or sent to a repair team. Real booking notifications require backend integration.</p>
+            </form>
+          </main>
+        </div>
+      `;
+
+      page.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      document.getElementById('booking-back-btn').addEventListener('click', () => {
+        page.classList.add('hidden');
+        page.innerHTML = '';
+        document.body.style.overflow = '';
+      });
+
+      document.getElementById('leakalert-booking-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const nameInput = document.getElementById('booking-customer-name');
+        const phoneInput = document.getElementById('booking-customer-phone');
+        const error = document.getElementById('booking-form-error');
+        const customerName = nameInput.value.trim();
+        const customerPhone = phoneInput.value.trim();
+        const digitsOnly = customerPhone.replace(/\D/g, '');
+
+        if (!customerName) {
+          error.textContent = 'Please enter your full name.';
+          error.classList.remove('hidden');
+          nameInput.focus();
+          return;
+        }
+        if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+          error.textContent = 'Please enter a valid phone number with 10 to 15 digits.';
+          error.classList.remove('hidden');
+          phoneInput.focus();
+          return;
+        }
+
+        const bookingId = 'LA-DEMO-' + Date.now().toString().slice(-8);
+        page.innerHTML = `
+          <div class="min-h-screen flex flex-col">
+            <header class="bg-light-surface border-b border-light-outline-variant px-5 py-4 sm:px-10">
+              <p class="font-headline text-title-lg text-light-primary">LeakAlert</p>
+              <p class="text-label-md text-light-on-surface-variant">Repair assistance booking</p>
+            </header>
+            <main class="w-full max-w-2xl mx-auto px-5 py-12 flex-1">
+              <section class="rounded-lg border border-light-outline-variant bg-light-surface p-6 sm:p-8">
+                <div class="mb-4 text-4xl" aria-hidden="true">✓</div>
+                <h1 class="font-headline text-headline-lg text-light-primary mb-2">Booking Request Created!</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-6">Your demo booking details are shown below.</p>
+                <div class="space-y-3 text-body-md">
+                  <p><span class="text-light-on-surface-variant">Booking ID:</span> <strong>${bookingId}</strong></p>
+                  <p><span class="text-light-on-surface-variant">Name:</span> <strong>${escapeBookingText(customerName)}</strong></p>
+                  <p><span class="text-light-on-surface-variant">Phone:</span> <strong>${escapeBookingText(customerPhone)}</strong></p>
+                  <p><span class="text-light-on-surface-variant">Pipeline:</span> <strong>${pipeline}</strong></p>
+                  <p><span class="text-light-on-surface-variant">Location:</span> <strong>${location}</strong></p>
+                  <p><span class="text-light-on-surface-variant">Repair team:</span> <strong>${teamName}</strong></p>
+                </div>
+                <p class="mt-6 rounded-md bg-light-surface-container-low p-4 text-label-md text-light-on-surface-variant">Demo only: no real repair team has been contacted and no repair has been scheduled. The details are not stored or transmitted.</p>
+                <button type="button" id="booking-finish-btn" class="mt-6 w-full rounded-md bg-light-primary text-light-on-primary font-label text-label-lg px-5 py-3 hover:opacity-90">Back to Detected Leaks</button>
+              </section>
+            </main>
+          </div>
+        `;
+        document.getElementById('booking-finish-btn').addEventListener('click', () => {
+          page.classList.add('hidden');
+          page.innerHTML = '';
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    function toggleGuestAssistance(index) {
+      const panel = document.getElementById('guest-assist-panel-' + index);
+      const button = document.getElementById('guest-assist-btn-' + index);
+      if (!panel || !button) return;
+      const opening = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !opening);
+      button.setAttribute('aria-expanded', String(opening));
+      button.innerHTML = opening
+        ? '<span class="material-symbols-outlined text-[18px]">expand_less</span> Hide Repair Assistance'
+        : '<span class="material-symbols-outlined text-[18px]">build_circle</span> View Repair Assistance';
+    }
+
+    document.getElementById('guest-start-analysis-btn').addEventListener('click', () => {
+      let leakCount = 0, suspCount = 0, hasLocLeak = false;
+      // Only show records classified as a potential or suspected leak.
+      const detectedRows = parsedGuestRows.filter(r => classifyEngRow(r.pressure, r.flow).status !== 'Normal');
+      const cardsHtml = detectedRows.map(r => {
+        const classification = classifyEngRow(r.pressure, r.flow);
+        const status = classification.status;
+        const severity = r.pressure === null || r.flow === null ? 'Data Incomplete' :
+          classification.sev === 'Critical' ? 'High (Suspected)' :
+          classification.sev === 'Medium' ? 'Medium' : 'Low';
+        const badge = status === 'Leakage Suspected' ? 'bg-leak-red-container text-on-leak-red-container' :
+          status === 'Potential Leak' ? 'bg-warning-amber-container text-on-warning-amber-container' :
+          'bg-normal-teal-container text-on-normal-teal-container';
+        let reason = status === 'Normal'
+          ? 'Pressure and flow are within the configured demonstration range.'
+          : status === 'Leakage Suspected'
+            ? 'Low pressure combined with elevated flow crossed the prototype high-risk threshold. Verify with a field inspection.'
+            : r.pressure === null || r.flow === null
+              ? 'A pressure or flow value is missing. Check the sensor connection or CSV export.'
+              : 'Pressure or flow crossed a prototype warning threshold. Monitor and verify the readings.';
+        if (status === 'Leakage Suspected') {
+          leakCount++;
+          if (r.location && r.location !== 'Not provided') hasLocLeak = true;
+        } else if (status === 'Potential Leak') suspCount++;
+
+        const rowIndex = parsedGuestRows.indexOf(r);
+        const demoTeams = getDemoRepairTeams(r.location);
+        demoTeamsByRow[rowIndex] = demoTeams;
+
+        return `
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md font-semibold text-light-primary">${r.pipelineId}</span>
+              <span class="px-2.5 py-1 rounded-full font-label text-label-md ${badge}">${status}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm text-body-md bg-light-background p-gutter-sm rounded">
+              <div><span class="block text-label-md text-light-on-surface-variant">Pressure</span><span class="font-mono tabular-nums font-semibold">${r.pressure !== null ? r.pressure.toFixed(1) + ' PSI' : 'N/A'}</span></div>
+              <div><span class="block text-label-md text-light-on-surface-variant">Flow Rate</span><span class="font-mono tabular-nums font-semibold">${r.flow !== null ? r.flow.toFixed(1) + ' L/min' : 'N/A'}</span></div>
+              <div><span class="block text-label-md text-light-on-surface-variant">Severity</span><span class="font-label font-semibold">${severity}</span></div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">${reason}</p>
+            <p class="font-label text-label-md text-light-on-surface-variant">Location: ${r.location || 'Not provided'} &bull; ${r.timestamp}</p>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <button type="button" onclick="toggleGuestAssistance(${parsedGuestRows.indexOf(r)})" aria-expanded="false" id="guest-assist-btn-${parsedGuestRows.indexOf(r)}" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]">build_circle</span>
+                View Repair Assistance
+              </button>
+              <div id="guest-assist-panel-${parsedGuestRows.indexOf(r)}" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+                <p class="font-title text-title-md text-light-primary mb-2">Suggested Assistance</p>
+                ${status === 'Leakage Suspected' ? `
+                  <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant space-y-1">
+                    <li>Contact BWSSB or your local water-supply authority and report the pipeline ID, location, and readings.</li>
+                    <li>Request an on-site inspection by a qualified pipeline repair team.</li>
+                    <li>Ask the trained team to verify the pressure/flow sensors and inspect accessible joints and valves.</li>
+                    <li>Avoid digging or attempting pipeline repairs yourself. Treat this as a suspected issue until confirmed on site.</li>
+                  </ul>
+                ` : status === 'Potential Leak' ? `
+                  <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant space-y-1">
+                    <li>Recheck the pressure and flow readings and compare them with the pipeline's normal baseline.</li>
+                    <li>Ask the responsible maintenance team to verify sensor connections and repeat the measurement.</li>
+                    <li>If abnormal readings continue, report the pipeline ID and location to BWSSB or a qualified pipeline service team for inspection.</li>
+                  </ul>
+                ` : `
+                  <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant space-y-1">
+                    <li>No immediate repair is indicated by these sample readings.</li>
+                    <li>Continue routine monitoring and compare future readings with this baseline.</li>
+                    <li>If you notice visible water leakage or a sudden service issue, report it to the local water-supply authority.</li>
+                  </ul>
+                `}
+                <p class="mt-3 text-label-md text-light-on-surface-variant">These are general suggestions based on prototype classifications, not a confirmed field diagnosis. Use official local utility contacts for real assistance.</p>
+                <div class="mt-4 pt-3 border-t border-light-outline-variant">
+                  <h4 class="font-title text-title-md text-light-primary mb-2">Repair Team Booking</h4>
+                  <p class="text-label-md text-light-on-surface-variant mb-3">Choose a demo team for this pipeline and location:</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${demoTeams.map((team, teamIndex) => `
+                      <div class="rounded border border-light-outline-variant bg-light-surface p-3 flex flex-col gap-2">
+                        <div class="font-semibold text-light-primary">${team.name}</div>
+                        <div class="text-label-md text-light-on-surface-variant">Coverage: ${team.coverage}</div>
+                        <span class="text-label-sm text-light-on-surface-variant">Demo listing • Contact details not connected</span>
+                        <button type="button" onclick="bookDemoRepair(${rowIndex}, ${teamIndex})" class="self-start px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90">Book Now</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <p class="mt-3 text-label-sm text-light-on-surface-variant">Demo only: this creates an on-screen booking confirmation. It does not notify a real repair team.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('guest-results-summary').innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-leak-red-container text-on-leak-red-container font-label text-label-md">${leakCount} Leakage Suspected</span>
+        <span class="px-3 py-1 rounded-full bg-warning-amber-container text-on-warning-amber-container font-label text-label-md">${suspCount} Potential Leak</span>
+      `;
+      document.getElementById('guest-results-cards').innerHTML = cardsHtml || '<div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface p-gutter-lg text-light-on-surface-variant">No potential leaks or suspected leakage found in these readings. Normal readings are hidden from this section.</div>'; 
+      document.getElementById('guest-repair-cta').classList.toggle('hidden', !hasLocLeak);
+      document.getElementById('guest-results-wrap').classList.remove('hidden');
+    });
+
+    function selectGuestMapNode(id) {
+      const n = GUEST_MAP_NODES[id];
+      if (!n) return;
+      document.getElementById('gm-id').textContent = n.id;
+      const badge = document.getElementById('gm-badge');
+      badge.textContent = n.status;
+      badge.className = 'px-2.5 py-1 rounded-full font-label text-label-md ' + n.badgeClass;
+      document.getElementById('gm-area').textContent = n.area;
+      document.getElementById('gm-desc').textContent = n.desc;
+      document.getElementById('gm-pressure').textContent = n.pressure;
+      document.getElementById('gm-flow').textContent = n.flow;
+      document.getElementById('gm-repair-btn').classList.toggle('hidden', !n.showRepair);
+    }
+
+    const GUEST_AREA_LOOKUP = [
+      ['north', 'PL-101'], ['sector 4', 'PL-104'], ['oak', 'PL-208'], ['river', 'PL-302'],
+      ['koramangala', 'PL-611'], ['indiranagar', 'PL-612'], ['whitefield', 'PL-613'],
+      ['jayanagar', 'PL-614'], ['hsr', 'PL-615'], ['electronic', 'PL-616']
+    ];
+    function selectGuestArea(text) {
+      const q = (text || '').toLowerCase();
+      const hit = GUEST_AREA_LOOKUP.find(([key]) => q.includes(key));
+      selectGuestMapNode(hit ? hit[1] : 'PL-104');
+    }
+
+    document.querySelectorAll('.guest-area-chip').forEach(chip => {
+      chip.addEventListener('click', () => selectGuestArea(chip.dataset.area));
+    });
+
+    document.getElementById('guest-map-search-btn').addEventListener('click', () => {
+      selectGuestArea(document.getElementById('guest-map-search').value);
+    });
+
+    function renderRepairCards(filterArea) {
+      const filtered = filterArea === 'All' ? SAMPLE_REPAIR_SERVICES : SAMPLE_REPAIR_SERVICES.filter(s => s.area.includes(filterArea));
+      document.getElementById('guest-repair-grid').innerHTML = filtered.map(s => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-primary">${s.name}</h3>
+            <p class="font-mono text-mono-md text-light-secondary font-semibold">${s.phone}</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Area served: ${s.area}</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-normal-teal-container">${s.availability}</span>
+            <span class="px-2.5 py-1 rounded bg-light-surface-container-low font-label text-label-md text-light-on-surface-variant">Sample Listing</span>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('guest-repair-filter').addEventListener('change', (e) => renderRepairCards(e.target.value));
+    renderRepairCards('All');
+  
+
+
+    const ENG_DATA = [
+      { ts: '2026-12-09 06:05', pid: 'PL-104', press: 26.8, flow: 318.0, loc: 'Sector 4 (12.9784, 77.6408)', status: 'Leakage Suspected', sev: 'Critical' },
+      { ts: '2026-12-09 06:10', pid: 'PL-509', press: 24.1, flow: 340.5, loc: 'South Junction (12.9480, 77.6010)', status: 'Leakage Suspected', sev: 'Critical' },
+      { ts: '2026-12-09 06:12', pid: 'PL-208', press: 35.1, flow: 245.5, loc: 'Oakwood Ave (12.9610, 77.6102)', status: 'Potential Leak', sev: 'Medium' },
+      { ts: '2026-12-09 06:15', pid: 'PL-101', press: 44.2, flow: 175.0, loc: 'North District (12.9716, 77.5946)', status: 'Normal', sev: 'Low' },
+      { ts: '2026-12-09 06:18', pid: 'PL-302', press: 43.8, flow: 180.2, loc: 'Riverside Park (12.9550, 77.5850)', status: 'Normal', sev: 'Low' },
+      { ts: '2026-12-09 06:22', pid: 'PL-410', press: null, flow: 190.0, loc: 'West Gate', status: 'Potential Leak', sev: 'Medium' }
+    ];
+
+    const ENG_MAP_INFO = {
+      'PL-101': { loc: 'North District • 12.9716, 77.5946', status: 'Normal', cls: 'bg-normal-teal-container text-on-normal-teal-container', press: '44.2 PSI', flow: '175.0 L/min', score: '94 / 100', hist: '0 events', note: 'Baseline pressure and flow stable across 7-day window.' },
+      'PL-104': { loc: 'Sector 4 Main Trunk • 12.9784, 77.6408', status: 'Leakage Suspected', cls: 'bg-leak-red-container text-on-leak-red-container', press: '26.8 PSI', flow: '318.0 L/min', score: '42 / 100', hist: '5 events', note: 'Repeated nocturnal pressure drop; recommend acoustic joint check.' },
+      'PL-208': { loc: 'Oakwood Ave • 12.9610, 77.6102', status: 'Potential Leak', cls: 'bg-warning-amber-container text-on-warning-amber-container', press: '35.1 PSI', flow: '245.5 L/min', score: '68 / 100', hist: '2 events', note: 'Elevated flow during off-peak hours. Verify downstream valve.' },
+      'PL-509': { loc: 'South Junction • 12.9480, 77.6010', status: 'Leakage Suspected', cls: 'bg-leak-red-container text-on-leak-red-container', press: '24.1 PSI', flow: '340.5 L/min', score: '36 / 100', hist: '6 events', note: 'Severe pressure deficit flagged; priority field inspection advised.' },
+      'PL-302': { loc: 'Riverside Park • 12.9550, 77.5850', status: 'Normal', cls: 'bg-normal-teal-container text-on-normal-teal-container', press: '43.8 PSI', flow: '180.2 L/min', score: '91 / 100', hist: '0 events', note: 'Operating within normal hydraulic range.' }
+    };
+
+    const REPORTS = [
+      { id: 'RPT-2026-104', pid: 'PL-104', date: '2026-12-09 06:05', loc: 'Sector 4 (12.9784, 77.6408)', press: '26.8 PSI', flow: '318.0 L/min', abn: 'Sustained pressure drop (-18.4 PSI) + flow surge', sev: 'Critical', hist: '17.2 PSI lower than 7-day average', prio: 'Immediate (P1)', next: 'Inspect Sector 4 trunk joints & verify sensor calibration.' },
+      { id: 'RPT-2026-509', pid: 'PL-509', date: '2026-12-09 06:10', loc: 'South Junction (12.9480, 77.6010)', press: '24.1 PSI', flow: '340.5 L/min', abn: 'High-volume flow spike with low line pressure', sev: 'Critical', hist: '19.8 PSI lower than 7-day average', prio: 'Immediate (P1)', next: 'Dispatch acoustic leak team to South Junction valve chamber.' }
+    ];
+
+    const HEALTH_ROWS = [
+      { pid: 'PL-509', score: 36, cat: 'Poor (Critical)', abn: '6 in last 7 days', prio: 'P1 — Immediate' },
+      { pid: 'PL-104', score: 42, cat: 'Poor (Critical)', abn: '5 in last 7 days', prio: 'P1 — Immediate' },
+      { pid: 'PL-208', score: 68, cat: 'Fair (Watch)', abn: '2 in last 7 days', prio: 'P2 — Scheduled' },
+      { pid: 'PL-302', score: 91, cat: 'Good', abn: '0 in last 7 days', prio: 'Routine' },
+      { pid: 'PL-101', score: 94, cat: 'Good', abn: '0 in last 7 days', prio: 'Routine' }
+    ];
+
+    const HISTORY_ROWS = [
+      { period: '2026-12-02 to 2026-12-09', pid: 'PL-104', press: '28.4 PSI', flow: '305.0 L/min', pattern: 'Repeated night pressure drops (5x)' },
+      { period: '2026-11-25 to 2026-12-01', pid: 'PL-104', press: '44.0 PSI', flow: '178.0 L/min', pattern: 'Stable baseline' },
+      { period: '2026-12-02 to 2026-12-09', pid: 'PL-509', press: '25.0 PSI', flow: '332.0 L/min', pattern: 'Continuous pressure deficit (6x)' },
+      { period: '2026-12-02 to 2026-12-09', pid: 'PL-208', press: '36.2 PSI', flow: '238.0 L/min', pattern: 'Intermittent peak-hour drift (2x)' },
+      { period: '2026-12-02 to 2026-12-09', pid: 'PL-101', press: '44.3 PSI', flow: '174.5 L/min', pattern: 'No abnormal patterns' }
+    ];
+
+    const INSPECTIONS = [
+      { pid: 'PL-104', loc: 'Sector 4 Main Trunk', status: 'Pending Inspection', note: 'Flagged by morning CSV batch; awaiting field crew.' },
+      { pid: 'PL-509', loc: 'South Junction', status: 'Under Inspection', note: 'Acoustic survey initiated near valve chamber.' },
+      { pid: 'PL-208', loc: 'Oakwood Avenue', status: 'Repair in Progress', note: 'Minor flange seal tightening scheduled.' },
+      { pid: 'PL-101', loc: 'North District', status: 'Resolved', note: 'Sensor verified; line operating normally.' }
+    ];
+
+    const TITLES = {
+      dashboard: 'Engineering Overview',
+      csv: 'Advanced CSV Sensor Analysis',
+      analytics: 'Sensor Analytics & Trends',
+      map: 'Pipeline Network Map',
+      reports: 'Automated Technical Reports',
+      health: 'Pipeline Health Scores',
+      history: 'Historical Data Analysis',
+      inspections: 'Inspection Management'
+    };
+
+    let chartsInitialized = false;
+    let chartInstances = {};
+
+    function switchEngTab(tabId) {
+      document.querySelectorAll('.eng-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('epanel-' + tabId).classList.remove('hidden');
+      document.getElementById('eng-page-title').textContent = TITLES[tabId] || 'Engineer Portal';
+
+      document.querySelectorAll('.eng-nav-btn').forEach(btn => {
+        if (btn.dataset.etab === tabId) {
+          btn.classList.add('bg-light-secondary', 'text-light-on-secondary');
+          btn.classList.remove('text-light-inverse-primary', 'hover:bg-dark-surface-container');
+        } else {
+          btn.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+          btn.classList.add('text-light-inverse-primary', 'hover:bg-dark-surface-container');
+        }
+      });
+
+      if (tabId === 'analytics' && !chartsInitialized) {
+        initCharts();
+        chartsInitialized = true;
+      }
+    }
+
+    document.querySelectorAll('.eng-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchEngTab(btn.dataset.etab));
+    });
+
+    function renderEngCsvTable() {
+      const pid = document.getElementById('eng-filter-pid').value.toLowerCase();
+      const dt = document.getElementById('eng-filter-date').value.toLowerCase();
+      const st = document.getElementById('eng-filter-status').value;
+      const sv = document.getElementById('eng-filter-severity').value;
+
+      const filtered = ENG_DATA.filter(r =>
+        r.pid.toLowerCase().includes(pid) &&
+        r.ts.toLowerCase().includes(dt) &&
+        (st === 'All' || r.status === st) &&
+        (sv === 'All' || r.sev === sv)
+      );
+
+      document.getElementById('eng-csv-tbody').innerHTML = filtered.map(r => {
+        const badge = r.status === 'Leakage Suspected' ? 'bg-leak-red-container text-on-leak-red-container' :
+          r.status === 'Potential Leak' ? 'bg-warning-amber-container text-on-warning-amber-container' : 'bg-normal-teal-container text-on-normal-teal-container';
+        return `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.ts}</td>
+            <td class="px-4 py-3 font-mono text-mono-md font-semibold text-light-primary">${r.pid}</td>
+            <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.press !== null ? r.press.toFixed(1) + ' PSI' : '<span class="text-warning-amber">Missing</span>'}</td>
+            <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.flow !== null ? r.flow.toFixed(1) + ' L/min' : '<span class="text-warning-amber">Missing</span>'}</td>
+            <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">${r.loc}</td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full font-label text-label-md ${badge}">${r.status} (${r.sev})</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    ['eng-filter-pid', 'eng-filter-date', 'eng-filter-status', 'eng-filter-severity'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderEngCsvTable);
+      document.getElementById(id).addEventListener('change', renderEngCsvTable);
+    });
+    renderEngCsvTable();
+
+    // ---- Engineer CSV upload / reset (same rules and colours as the Guest analysis) ----
+    const ENG_DATA_SAMPLE = ENG_DATA.map(r => Object.assign({}, r));
+
+    function classifyEngRow(press, flow) {
+      if (press === null || flow === null || !Number.isFinite(press) || !Number.isFinite(flow)) {
+        return { status: 'Potential Leak', sev: 'Medium' };
+      }
+      // Demonstration thresholds for this uploaded Bengaluru dataset (PSI and L/min).
+      // These are prototype rules, not validated BWSSB operating limits.
+      if (press < 41 && flow > 950) return { status: 'Leakage Suspected', sev: 'Critical' };
+      if (press < 44 || flow > 1120) return { status: 'Potential Leak', sev: 'Medium' };
+      return { status: 'Normal', sev: 'Low' };
+    }
+
+    document.getElementById('eng-csv-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rows = parseCSVText(ev.target.result);
+        if (rows.length > 0) {
+          ENG_DATA.length = 0;
+          rows.forEach(r => {
+            const c = classifyEngRow(r.pressure, r.flow);
+            ENG_DATA.push({ ts: r.timestamp, pid: r.pipelineId, press: isNaN(r.pressure) ? null : r.pressure, flow: isNaN(r.flow) ? null : r.flow, loc: r.location, status: c.status, sev: c.sev });
+          });
+          renderEngCsvTable();
+          applyDataset(ENG_DATA);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('eng-reset-csv-btn').addEventListener('click', () => {
+      ENG_DATA.length = 0;
+      ENG_DATA_SAMPLE.forEach(r => ENG_DATA.push(Object.assign({}, r)));
+      renderEngCsvTable();
+    });
+
+    function selectEngPipeline(pid) {
+      const d = ENG_MAP_INFO[pid];
+      if (!d) return;
+      document.getElementById('em-id').textContent = pid;
+      const st = document.getElementById('em-status');
+      st.textContent = d.status;
+      st.className = 'px-2.5 py-1 rounded-full font-label text-label-md ' + d.cls;
+      document.getElementById('em-loc').textContent = d.loc;
+      document.getElementById('em-press').textContent = d.press;
+      document.getElementById('em-flow').textContent = d.flow;
+      document.getElementById('em-score').textContent = d.score;
+      document.getElementById('em-hist').textContent = d.hist;
+      document.getElementById('em-note').textContent = d.note;
+    }
+    selectEngPipeline('PL-104');
+
+    function copyReport(id) {
+      const r = REPORTS.find(x => x.id === id);
+      if (!r) return;
+      const txt = `LeakAlert Technical Report ${r.id}\nPipeline: ${r.pid}\nDate: ${r.date}\nLocation: ${r.loc}\nPressure: ${r.press} | Flow: ${r.flow}\nAbnormality: ${r.abn}\nSeverity: ${r.sev}\nPriority: ${r.prio}\nNext Steps: ${r.next}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const toast = document.getElementById('report-toast');
+      toast.textContent = `Report ${r.id} prepared & copied (Demonstration export).`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function renderReports() {
+    document.getElementById('eng-reports-list').innerHTML = REPORTS.map(r => `
+      <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-md font-bold text-light-primary">${r.id}</span>
+            <span class="block font-label text-label-md text-light-on-surface-variant">${r.date}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-full ${r.sev === 'Critical' ? 'bg-leak-red-container text-on-leak-red-container' : 'bg-warning-amber-container text-on-warning-amber-container'} font-label text-label-md">${r.sev}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm text-body-md">
+          <div><span class="text-light-on-surface-variant block text-label-md">Pipeline ID</span><strong class="font-mono">${r.pid}</strong></div>
+          <div><span class="text-light-on-surface-variant block text-label-md">Location</span><span>${r.loc}</span></div>
+          <div><span class="text-light-on-surface-variant block text-label-md">Pressure Reading</span><strong class="font-mono tabular-nums">${r.press}</strong></div>
+          <div><span class="text-light-on-surface-variant block text-label-md">Flow-Rate Reading</span><strong class="font-mono tabular-nums">${r.flow}</strong></div>
+        </div>
+        <div class="bg-light-background p-gutter-sm rounded text-body-md flex flex-col gap-1">
+          <p><strong>Detected Abnormality:</strong> ${r.abn}</p>
+          <p><strong>Historical Comparison:</strong> ${r.hist}</p>
+          <p><strong>Inspection Priority:</strong> ${r.prio}</p>
+          <p><strong>Suggested Next Steps:</strong> ${r.next}</p>
+        </div>
+        <button type="button" onclick="copyReport('${r.id}')" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span>Download / Copy Report (Demo)</span>
+        </button>
+      </article>
+    `).join('');
+
+    }
+    renderReports();
+    function renderHealth() {
+    document.getElementById('eng-health-tbody').innerHTML = HEALTH_ROWS.map(h => {
+      const clr = h.score < 50 ? 'text-leak-red' : h.score < 80 ? 'text-warning-amber' : 'text-normal-teal';
+      return `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-4 py-3 font-mono text-mono-md font-semibold text-light-primary">${h.pid}</td>
+          <td class="px-4 py-3 font-headline text-title-md tabular-nums ${clr}">${h.score} / 100</td>
+          <td class="px-4 py-3 font-body text-body-md">${h.cat}</td>
+          <td class="px-4 py-3 font-body text-body-md">${h.abn}</td>
+          <td class="px-4 py-3 font-label text-label-md">${h.prio}</td>
+        </tr>
+      `;
+    }).join('');
+
+    }
+    renderHealth();
+    function renderHistory() {
+      const f = document.getElementById('eng-history-filter').value;
+      const rows = f === 'All' ? HISTORY_ROWS : HISTORY_ROWS.filter(r => r.pid === f);
+      document.getElementById('eng-history-tbody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-4 py-3 font-mono text-mono-md">${r.period}</td>
+          <td class="px-4 py-3 font-mono text-mono-md font-semibold text-light-primary">${r.pid}</td>
+          <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.press}</td>
+          <td class="px-4 py-3 font-mono text-mono-md tabular-nums">${r.flow}</td>
+          <td class="px-4 py-3 font-body text-body-md">${r.pattern}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('eng-history-filter').addEventListener('change', renderHistory);
+    renderHistory();
+
+    function renderInspections() {
+      document.getElementById('eng-inspections-list').innerHTML = INSPECTIONS.map((item, idx) => `
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-title-md font-bold text-light-primary">${item.pid}</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">${item.loc}</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface">${item.note}</p>
+            <div class="flex gap-gutter-xs mt-2">
+              <input type="text" id="note-input-${idx}" placeholder="Add inspection note..." class="rounded border-light-outline-variant text-body-md px-3 py-1.5 w-64">
+              <button type="button" onclick="addNote(${idx})" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-md">Save Note</button>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <select onchange="updateInspStatus(${idx}, this.value)" class="rounded border-light-outline-variant text-body-md px-3 py-2 font-label">
+              ${['Pending Inspection', 'Under Inspection', 'Repair in Progress', 'Resolved'].map(s => `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        </article>
+      `).join('');
+    }
+    function updateInspStatus(idx, val) { INSPECTIONS[idx].status = val; }
+    function addNote(idx) {
+      const val = document.getElementById('note-input-' + idx).value.trim();
+      if (val) { INSPECTIONS[idx].note = val; renderInspections(); }
+    }
+    renderInspections();
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      const labels = ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00'];
+      chartInstances.p = new Chart(document.getElementById('chart-pressure'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Pressure (PSI)', data: [44.5, 44.1, 38.0, 26.8, 25.9, 26.2], borderColor: '#0284C7', backgroundColor: 'rgba(2,132,199,0.1)', tension: 0.3, fill: true }] },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'PSI' } } } }
+      });
+      chartInstances.f = new Chart(document.getElementById('chart-flow'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Flow Rate (L/min)', data: [172, 176, 225, 318, 325, 321], borderColor: '#DC2626', backgroundColor: 'rgba(220,38,38,0.1)', tension: 0.3, fill: true }] },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'L/min' } } } }
+      });
+      chartInstances.c = new Chart(document.getElementById('chart-compare'), {
+        type: 'bar',
+        data: { labels: ['PL-101', 'PL-104', 'PL-208', 'PL-302', 'PL-509'], datasets: [
+          { label: 'Pressure (PSI)', data: [44.2, 26.8, 35.1, 43.8, 24.1], backgroundColor: '#0B1F3A' },
+          { label: 'Flow (/10 L/min)', data: [17.5, 31.8, 24.5, 18.0, 34.0], backgroundColor: '#06B6D4' }
+        ] },
+        options: { responsive: true }
+      });
+      chartInstances.t = new Chart(document.getElementById('chart-trends'), {
+        type: 'line',
+        data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [
+          { label: 'Anomaly Alerts', data: [0, 1, 1, 2, 2, 3, 3], borderColor: '#F97316', tension: 0.2 },
+          { label: 'Avg Health Score', data: [92, 88, 86, 79, 75, 70, 66], borderColor: '#16A34A', tension: 0.2 }
+        ] },
+        options: { responsive: true }
+      });
+    }
+  
+    // ===== Uploaded CSV drives every tab (Guest + Engineer) =====
+    let DATASET = null, liveGuestKeys = [];
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const STATUS_UI = {
+      'Leakage Suspected': { cls: 'bg-leak-red-container text-on-leak-red-container', fill: '#DC2626' },
+      'Potential Leak': { cls: 'bg-warning-amber-container text-on-warning-amber-container', fill: '#F97316' },
+      'Normal': { cls: 'bg-normal-teal-container text-on-normal-teal-container', fill: '#16A34A' }
+    };
+    const $ = id => document.getElementById(id);
+    const fP = v => v === null ? 'Missing' : v.toFixed(1) + ' PSI', fF = v => v === null ? 'Missing' : v.toFixed(1) + ' L/min';
+    const healthOf = r => (r.press === null || r.flow === null) ? 60 : Math.round(Math.max(5, Math.min(99, 100 - Math.max(0, 44 - r.press) * 2.5 - Math.max(0, r.flow - 180) * 0.2)));
+    const latest = rows => Object.values(rows.reduce((m, r) => (m[r.pid] = r, m), {}));
+    const ORIG = {
+      reports: JSON.stringify(REPORTS), health: JSON.stringify(HEALTH_ROWS), history: JSON.stringify(HISTORY_ROWS),
+      insp: JSON.stringify(INSPECTIONS), map: JSON.stringify(ENG_MAP_INFO), dash: $('eng-dash-tbody').innerHTML,
+      kpi: ['total','leaks','crit','norm','pend'].map(k => [$('kpi-'+k).innerHTML, $('kpi-'+k+'-sub').innerHTML]),
+      histOpts: $('eng-history-filter').innerHTML, chartOpts: $('chart-pipeline-filter').innerHTML, chips: $('guest-chips').innerHTML
+    };
+    const refill = (arr, json) => { arr.length = 0; JSON.parse(json).forEach(x => arr.push(x)); };
+
+    function drawLiveMap(svg, nodes, onPick) {
+      const cols = 4;
+      svg.setAttribute('viewBox', '0 0 760 ' + Math.max(200, Math.ceil(nodes.length / cols) * 110 + 30));
+      svg.innerHTML = nodes.map((n, i) => {
+        const x = 95 + (i % cols) * 190, y = 70 + Math.floor(i / cols) * 110, c = STATUS_UI[n.status].fill;
+        return `<g class="cursor-pointer" data-id="${esc(n.id)}"><path d="M${x-70} ${y}H${x+70}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="600" fill="#44474D">${esc(n.label.slice(0, 20))}</text><text x="${x}" y="${y+34}" text-anchor="middle" font-size="12" font-family="Source Code Pro, monospace" font-weight="600" fill="#0B1F3A">${esc(n.id)}</text></g>`;
+      }).join('');
+      svg.onclick = e => { const g = e.target.closest('g[data-id]'); if (g) onPick(g.dataset.id); };
+    }
+
+    function applyDataset(rows) {
+      if (!rows.length) return;
+      DATASET = rows.map(r => Object.assign({}, r));
+      if (rows !== ENG_DATA) { ENG_DATA.length = 0; DATASET.forEach(r => ENG_DATA.push(Object.assign({}, r))); renderEngCsvTable(); }
+      const nodes = latest(DATASET), flagged = nodes.filter(n => n.status !== 'Normal');
+      const leaks = nodes.filter(n => n.status === 'Leakage Suspected'), cnt = pid => DATASET.filter(r => r.pid === pid && r.status !== 'Normal').length;
+      const mapNodes = nodes.map(n => ({ id: n.pid, label: n.loc, status: n.status }));
+      // ---- Guest: map, chips, repair banner
+      liveGuestKeys.forEach(k => delete GUEST_MAP_NODES[k]); liveGuestKeys = [];
+      nodes.forEach(n => { liveGuestKeys.push(n.pid); GUEST_MAP_NODES[n.pid] = { id: n.pid, area: n.loc, status: n.status, badgeClass: STATUS_UI[n.status].cls, pressure: fP(n.press), flow: fF(n.flow), desc: n.status === 'Normal' ? 'Pressure and flow are within the expected range.' : n.status === 'Leakage Suspected' ? 'Sharp pressure drop with high flow. A leak is likely here.' : 'Pressure or flow is outside the normal range, or a reading is missing. Monitor closely.', showRepair: n.status !== 'Normal' }; });
+      $('guest-map-static').classList.add('hidden'); const gl = $('guest-map-live'); gl.classList.remove('hidden');
+      drawLiveMap(gl, mapNodes, selectGuestMapNode); selectGuestMapNode((leaks[0] || flagged[0] || nodes[0]).pid);
+      const chips = $('guest-chips'); chips.innerHTML = '<span class="font-label text-label-md text-light-on-surface-variant">From your CSV:</span>';
+      [...new Set(nodes.map(n => n.loc))].slice(0, 8).forEach(loc => { const b = document.createElement('button'); b.type = 'button'; b.className = 'px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-electric-blue'; b.textContent = loc; b.onclick = () => selectGuestArea(loc); chips.appendChild(b); });
+      const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md'; rs.textContent = 'Use sample data'; rs.onclick = clearDataset; chips.appendChild(rs);
+      const rb = $('guest-repair-flagged'); rb.classList.toggle('hidden', !flagged.length);
+      rb.innerHTML = '<span class="font-label text-label-md text-light-on-surface-variant">Flagged in your CSV:</span>' + flagged.map(n => `<span class="px-3 py-1 rounded-full font-label text-label-md ${STATUS_UI[n.status].cls}">${esc(n.loc)} · ${n.status}</span>`).join('');
+      // ---- Engineer: dashboard
+      const kv = { total: [nodes.length, 'From your CSV'], leaks: [leaks.length, 'Leakage Suspected'], crit: [leaks.length, leaks.map(n => esc(n.pid)).join(', ') || 'None'], norm: [nodes.length - flagged.length, 'Within baseline'], pend: [flagged.length, 'Field queue'] };
+      Object.keys(kv).forEach(k => { $('kpi-'+k).textContent = kv[k][0]; $('kpi-'+k+'-sub').innerHTML = kv[k][1]; });
+      $('eng-dash-tbody').innerHTML = (flagged.length ? flagged : nodes).slice(0, 6).map(n => `<tr><td class="px-3 py-2.5 font-mono text-mono-md font-semibold text-light-primary">${esc(n.pid)}</td><td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">${fP(n.press)}</td><td class="px-3 py-2.5 font-mono text-mono-md tabular-nums">${fF(n.flow)}</td><td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full font-label text-label-md ${STATUS_UI[n.status].cls}">${n.status}</span></td></tr>`).join('');
+      // ---- Engineer: reports, health, history, inspections, map
+      refill(REPORTS, '[]'); refill(HEALTH_ROWS, '[]'); refill(HISTORY_ROWS, '[]'); refill(INSPECTIONS, '[]'); Object.keys(ENG_MAP_INFO).forEach(k => delete ENG_MAP_INFO[k]);
+      nodes.forEach((n, i) => {
+        const sc = healthOf(n), prio = n.status === 'Leakage Suspected' ? 'High' : n.status === 'Potential Leak' ? 'Medium' : 'Low', mine = DATASET.filter(r => r.pid === n.pid);
+        const avg = k => { const v = mine.map(r => r[k]).filter(x => x !== null); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : 'Missing'; };
+        HEALTH_ROWS.push({ pid: n.pid, score: sc, cat: sc < 50 ? 'Critical Risk' : sc < 80 ? 'Watchlist' : 'Healthy', abn: cnt(n.pid) + ' flagged reading(s)', prio });
+        HISTORY_ROWS.push({ period: 'Uploaded CSV', pid: n.pid, press: avg('press') + ' PSI', flow: avg('flow') + ' L/min', pattern: cnt(n.pid) > 1 ? 'Repeated abnormality' : cnt(n.pid) === 1 ? 'Single abnormal reading' : 'No abnormal patterns' });
+        ENG_MAP_INFO[n.pid] = { loc: n.loc, status: n.status, cls: STATUS_UI[n.status].cls, press: fP(n.press), flow: fF(n.flow), score: sc + ' / 100', hist: cnt(n.pid) + ' events', note: n.status === 'Normal' ? 'No action needed.' : 'Verify on site before any excavation.' };
+        if (n.status !== 'Normal') {
+          REPORTS.push({ id: 'RPT-U' + (REPORTS.length + 1), date: n.ts, pid: n.pid, loc: n.loc, press: fP(n.press), flow: fF(n.flow), sev: n.status === 'Leakage Suspected' ? 'Critical' : 'Medium', abn: n.status === 'Leakage Suspected' ? 'Pressure drop with high flow' : 'Pressure or flow outside normal range, or a missing reading', hist: cnt(n.pid) + ' flagged reading(s) in the uploaded file', prio, next: 'Check joints and valves, and verify the sensor before excavation.' });
+          INSPECTIONS.push({ pid: n.pid, loc: n.loc, status: 'Pending Inspection', note: n.status + ' in uploaded data. Verify on site.' });
+        }
+      });
+      renderReports(); renderHealth(); renderInspections();
+      $('eng-history-filter').innerHTML = '<option value="All">All Pipelines</option>' + nodes.map(n => `<option value="${esc(n.pid)}">${esc(n.pid)}</option>`).join(''); renderHistory();
+      $('chart-pipeline-filter').innerHTML = nodes.map(n => `<option value="${esc(n.pid)}">${esc(n.pid)} (${esc(n.loc.slice(0, 20))} — ${n.status})</option>`).join('');
+      $('eng-map-static').classList.add('hidden'); const el = $('eng-map-live'); el.classList.remove('hidden');
+      drawLiveMap(el, mapNodes, selectEngPipeline); selectEngPipeline((leaks[0] || flagged[0] || nodes[0]).pid);
+      if (chartsInitialized) updateLiveCharts();
+    }
+
+    function updateLiveCharts() {
+      if (!DATASET || !chartInstances.p) return;
+      const pid = $('chart-pipeline-filter').value, mine = DATASET.filter(r => r.pid === pid), nodes = latest(DATASET);
+      const set = (c, labels, ...data) => { c.data.labels = labels; c.data.datasets.forEach((d, i) => d.data = data[i]); c.update(); };
+      const lab = mine.map(r => String(r.ts).slice(-5));
+      set(chartInstances.p, lab, mine.map(r => r.press)); set(chartInstances.f, lab, mine.map(r => r.flow));
+      set(chartInstances.c, nodes.map(n => n.pid), nodes.map(n => n.press), nodes.map(n => n.flow === null ? null : +(n.flow / 10).toFixed(1)));
+      let a = 0, h = 0; set(chartInstances.t, DATASET.map(r => String(r.ts).slice(-5)), DATASET.map(r => r.status === 'Normal' ? a : ++a), DATASET.map((r, i) => Math.round((h += healthOf(r)) / (i + 1))));
+    }
+    $('chart-pipeline-filter').addEventListener('change', updateLiveCharts);
+    const _initCharts = initCharts; initCharts = function () { _initCharts(); updateLiveCharts(); };
+
+    const _selectGuestArea = selectGuestArea;
+    selectGuestArea = function (text) {
+      const q = (text || '').toLowerCase().trim();
+      if (DATASET) {
+        const hit = latest(DATASET).find(n => q && (n.pid.toLowerCase() === q || n.loc.toLowerCase().includes(q) || q.includes(n.pid.toLowerCase())));
+        if (hit) return selectGuestMapNode(hit.pid);
+      }
+      _selectGuestArea(text);
+    };
+
+    function clearDataset() {
+      DATASET = null; liveGuestKeys.forEach(k => delete GUEST_MAP_NODES[k]); liveGuestKeys = [];
+      ENG_DATA.length = 0; ENG_DATA_SAMPLE.forEach(r => ENG_DATA.push(Object.assign({}, r))); renderEngCsvTable();
+      refill(REPORTS, ORIG.reports); refill(HEALTH_ROWS, ORIG.health); refill(HISTORY_ROWS, ORIG.history); refill(INSPECTIONS, ORIG.insp);
+      Object.keys(ENG_MAP_INFO).forEach(k => delete ENG_MAP_INFO[k]); Object.assign(ENG_MAP_INFO, JSON.parse(ORIG.map));
+      renderReports(); renderHealth(); renderInspections();
+      $('eng-history-filter').innerHTML = ORIG.histOpts; renderHistory(); $('chart-pipeline-filter').innerHTML = ORIG.chartOpts;
+      ['total','leaks','crit','norm','pend'].forEach((k, i) => { $('kpi-'+k).innerHTML = ORIG.kpi[i][0]; $('kpi-'+k+'-sub').innerHTML = ORIG.kpi[i][1]; });
+      $('eng-dash-tbody').innerHTML = ORIG.dash;
+      ['guest-map-live', 'eng-map-live'].forEach(id => $(id).classList.add('hidden')); ['guest-map-static', 'eng-map-static'].forEach(id => $(id).classList.remove('hidden'));
+      const ch = $('guest-chips'); ch.innerHTML = ORIG.chips; ch.querySelectorAll('.guest-area-chip').forEach(c => c.addEventListener('click', () => selectGuestArea(c.dataset.area)));
+      $('guest-repair-flagged').classList.add('hidden'); selectGuestMapNode('PL-104'); selectEngPipeline('PL-104');
+      if (chartsInitialized) { Object.values(chartInstances).forEach(c => c && c.destroy && c.destroy()); initCharts(); }
+    }
+    $('eng-reset-csv-btn').addEventListener('click', clearDataset);
+
+    // Guest upload (file picker or drag-and-drop) feeds the same dataset
+    function guestFileToDataset(file) {
+      if (!file) return; const rd = new FileReader();
+      rd.onload = ev => applyDataset(parseCSVText(ev.target.result).map(r => { const p = isNaN(r.pressure) ? null : r.pressure, f = isNaN(r.flow) ? null : r.flow, c = classifyEngRow(p, f); return { ts: r.timestamp, pid: r.pipelineId, press: p, flow: f, loc: r.location, status: c.status, sev: c.sev }; }));
+      rd.readAsText(file);
+    }
+    $('guest-csv-input').addEventListener('change', e => guestFileToDataset(e.target.files[0]));
+    $('guest-dropzone').addEventListener('drop', e => guestFileToDataset(e.dataTransfer.files[0]));
+
+</script>
+<script>
+(function(){
+  var VIEWS=['home','role','guest','engineer'];
+  var TITLES={home:'LeakAlert — Smart Water Pipeline Leak Detection',role:'Choose Your Workspace — LeakAlert',guest:'Guest Workspace — LeakAlert',engineer:'Engineer Portal — LeakAlert'};
+  var current=null;
+  function route(){
+    var h=(location.hash||'#home').slice(1);
+    var view=VIEWS.indexOf(h)>-1&&h!=='home'?h:'home';
+    var changed=view!==current;
+    VIEWS.forEach(function(v){document.getElementById('view-'+v).classList.toggle('view-off',v!==view);});
+    document.title=TITLES[view];
+    if(changed){
+      if(view==='guest')switchGuestTab('csv');
+      if(view==='engineer')switchEngTab('dashboard');
+    }
+    current=view;
+    var target=(view==='home'&&h!=='home')?document.getElementById(h):null;
+    if(target)target.scrollIntoView({behavior:changed?'auto':'smooth'});
+    else if(changed)window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body></html>
